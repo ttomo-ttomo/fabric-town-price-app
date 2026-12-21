@@ -1,0 +1,107 @@
+/// 浸水深区分ごとの住宅用の取引（specs/004）。件数と割合、区域内の区分は2つの相手（all＝流域の区域外すべて／station＝同じ最寄駅の区域外の町）との割合の差と、町を選び直すブートストラップ（1,000回）の90%範囲。区域外（band 0）は1行で comparison は空
+table agg_res_band
+	lineageTag: 0157d10b-53d9-46ac-9164-9c3970fadaa4
+	sourceLineageTag: ba0fe466-7db9-4fcd-aa14-6a085975f15d
+
+	/// 浸水深区分（0 区域外／1 0.5m未満／2 0.5〜3m／3 3m以上）。区域外の行は浸水割合10%未満の町を含む
+	column band
+		dataType: int64
+		lineageTag: cdc663d6-c0e9-4ae1-b362-6f8e9d9e3904
+		sourceLineageTag: c0eb85da-5bf5-4bd2-8de6-64abcb6602c0
+		sourceColumn: band
+
+	/// 比べる相手（all 流域の区域外すべて／station 同じ最寄駅の区域外の町）。区域外の行は空
+	column comparison
+		dataType: string
+		lineageTag: 323bb6b3-0dca-4e6a-92a5-15e7e604ecb8
+		sourceLineageTag: 159f2574-2a46-49f4-8895-cd5ec55df320
+		sourceColumn: comparison
+
+	/// 住宅用の取引件数（件、土地）
+	column n_res_land
+		dataType: int64
+		lineageTag: c82efeaf-cb80-4dd6-a6b6-204516375a9f
+		sourceLineageTag: e9e69291-b8b2-4402-b176-f886e28aaef9
+		sourceColumn: n_res_land
+
+	/// 住宅用の取引件数（件、土地と建物）
+	column n_res_house
+		dataType: int64
+		lineageTag: 8bf01016-c9ff-44ea-ad9c-2640343a5e94
+		sourceLineageTag: 8dc9fe31-9e63-4306-a566-74ee618f4371
+		sourceColumn: n_res_house
+
+	/// 全取引件数（件、除外する取引を除く）
+	column n_all
+		dataType: int64
+		lineageTag: fd1c2bdc-7d89-47b3-b137-ad26fef6c7b4
+		sourceLineageTag: b0e14013-c7a4-4974-949d-535bd5a699d6
+		sourceColumn: n_all
+
+	/// 住宅用の割合（0〜1）。station の行は相手のいる町だけで数えた割合
+	column share
+		dataType: double
+		lineageTag: f53c3e97-791e-41eb-b6ac-a473812252b9
+		sourceLineageTag: ae55de2a-3ec7-4ce9-9e7d-aaa3ac86ff68
+		sourceColumn: share
+
+	/// 相手の住宅用の割合（0〜1）
+	column ref_share
+		dataType: double
+		lineageTag: 94d5f790-17c7-4fa3-9ee9-07857b4c1515
+		sourceLineageTag: 2985043d-630f-4607-ab0c-b8037bc4b81d
+		sourceColumn: ref_share
+
+	/// 割合の差（0〜1）＝share－ref_share
+	column diff
+		dataType: double
+		lineageTag: bdcc8eb6-0d6c-4703-8790-34ff099cdba9
+		sourceLineageTag: 52587e93-6f8a-47fc-aefa-b2d9ed497e81
+		sourceColumn: diff
+
+	/// 割合の差の90%範囲の下限（0〜1）
+	column diff_low
+		dataType: double
+		lineageTag: e446a256-d390-49ec-b699-82af500032d8
+		sourceLineageTag: e014b3a4-356d-4618-b8ef-a2ee43687d1a
+		sourceColumn: diff_low
+
+	/// 割合の差の90%範囲の上限（0〜1）
+	column diff_high
+		dataType: double
+		lineageTag: 9bd7ff14-1953-4b5b-b79e-8509966e618f
+		sourceLineageTag: b1ab2503-2d33-4545-900a-9b90b475f8b7
+		sourceColumn: diff_high
+
+	/// 区分の町の数
+	column n_towns
+		dataType: int64
+		lineageTag: 00660263-9fa1-4296-a709-a190b9dd45a7
+		sourceLineageTag: 0f3dc182-3c04-402d-8e13-e324aee3c20e
+		sourceColumn: n_towns
+
+	/// 相手の町の数
+	column n_ref_towns
+		dataType: int64
+		lineageTag: 6e5ee709-7234-4018-b309-4d13bd302f4a
+		sourceLineageTag: 02226b7f-28c8-433e-8347-9b80bcd6858f
+		sourceColumn: n_ref_towns
+
+	partition agg_res_band-partition = entity
+		mode: directQuery
+		source
+			entityName: agg_res_band
+			expressionSource: 'DirectQuery to AS - 00000000-0000-0000-0000-000000000001/00000000-0000-0000-0000-000000000003'
+
+		annotation ONT_WorkspaceId = 00000000-0000-0000-0000-000000000001
+
+		annotation ONT_ItemId = 00000000-0000-0000-0000-000000000003
+
+		annotation ONT_ItemKind = Dataset
+
+		annotation ONT_ItemName = sm_flood_price
+
+		annotation ONT_WorkspaceName = fabric-flood-price-iq
+
+		annotation ONT_PinnedAtUtc = 2026-12-19T01:45:45.3686442+00:00
+

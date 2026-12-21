@@ -1,0 +1,97 @@
+/// 浸水影響（町 × 河川）。その河川の浸水想定区域が町にかかる割合（浸水深区分ごと）
+table exposure
+	lineageTag: 939a9a3f-41f2-47fd-b9a1-a3fb9d59ec92
+	sourceLineageTag: [dbo].[exposure]
+
+	/// 町コード（市区町村コード5桁＋e-Stat の町の番号4桁）
+	column town_code
+		dataType: string
+		summarizeBy: none
+		lineageTag: dc928145-f5c2-4612-95bf-f793a9230352
+		sourceLineageTag: town_code
+		sourceColumn: town_code
+
+		annotation SummarizationSetBy = User
+
+	/// 河川コード（国土数値情報 A31a）
+	column river_code
+		dataType: string
+		summarizeBy: none
+		lineageTag: 2c0fd8fa-c40a-4d4d-a91b-e625736169f1
+		sourceLineageTag: river_code
+		sourceColumn: river_code
+
+		annotation SummarizationSetBy = User
+
+	/// 浸水想定区域にかかる面積（㎡）
+	column flood_area_m2
+		dataType: double
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: eac65a91-2609-494a-842d-08f7b1f7209c
+		sourceLineageTag: flood_area_m2
+		sourceColumn: flood_area_m2
+
+		annotation SummarizationSetBy = User
+
+	/// 浸水割合（%）。町の面積のうち浸水想定区域にかかる割合
+	column flood_ratio
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: none
+		lineageTag: 395c16e0-3de3-4e33-bc42-b90ab39c8c50
+		sourceLineageTag: flood_ratio
+		sourceColumn: flood_ratio
+
+		annotation SummarizationSetBy = User
+
+	/// この河川の区域のうち、町にかかる面積がいちばん広い浸水深区分
+	column depth_band
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		lineageTag: 72951d71-95c0-429b-9be2-e3c1ee4cbb49
+		sourceLineageTag: depth_band
+		sourceColumn: depth_band
+
+		annotation SummarizationSetBy = User
+
+	/// 浸水深 0.5m未満の区域が町にかかる割合（%）
+	column ratio_band1
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: none
+		lineageTag: a9cef5a1-a2ad-4c2f-bba5-f4106fbe4d84
+		sourceLineageTag: ratio_band1
+		sourceColumn: ratio_band1
+
+		annotation SummarizationSetBy = User
+
+	/// 浸水深 0.5〜3m の区域が町にかかる割合（%）
+	column ratio_band2
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: none
+		lineageTag: 4b955b81-2a2b-47ef-8c2c-e015e7d7164b
+		sourceLineageTag: ratio_band2
+		sourceColumn: ratio_band2
+
+		annotation SummarizationSetBy = User
+
+	/// 浸水深 3m以上の区域が町にかかる割合（%）
+	column ratio_band3
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: none
+		lineageTag: 8ccfdcdc-178d-468e-82eb-75f9d5b975e6
+		sourceLineageTag: ratio_band3
+		sourceColumn: ratio_band3
+
+		annotation SummarizationSetBy = User
+
+	partition exposure = entity
+		mode: directLake
+		source
+			entityName: exposure
+			expressionSource: 'DirectLake - lh_flood_price'
+

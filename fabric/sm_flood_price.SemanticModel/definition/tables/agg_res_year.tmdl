@@ -1,0 +1,75 @@
+/// 浸水深区分 × 取引年 × 種類ごとの住宅用の取引件数（2016〜2026年）。未確定の四半期は数えず、その年に provisional を付ける
+table agg_res_year
+	lineageTag: 82382063-c0a5-417a-9890-3b638a8b6512
+	sourceLineageTag: [dbo].[agg_res_year]
+
+	/// 浸水深区分
+	column band
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		lineageTag: 253dd980-82f1-458b-955c-a4b392d504af
+		sourceLineageTag: band
+		sourceColumn: band
+
+		annotation SummarizationSetBy = User
+
+	/// 取引年
+	column trade_year
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		lineageTag: fbd431c7-b551-4e0f-b04b-e42d505944d6
+		sourceLineageTag: trade_year
+		sourceColumn: trade_year
+
+		annotation SummarizationSetBy = User
+
+	/// 取引の種類（土地／土地と建物）
+	column kind
+		dataType: string
+		summarizeBy: none
+		lineageTag: e281ec87-182b-4ae7-9fa6-d04a6e9e72ab
+		sourceLineageTag: kind
+		sourceColumn: kind
+
+		annotation SummarizationSetBy = User
+
+	/// 住宅用の取引件数（件）
+	column n_res
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: a4d96a76-a82d-4332-a9c8-f8914b54bed7
+		sourceLineageTag: n_res
+		sourceColumn: n_res
+
+		annotation SummarizationSetBy = User
+
+	/// 全取引件数（件、除外する取引を除く）
+	column n_all
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: a41d6225-a55d-45d3-b967-6f4ead2d0e41
+		sourceLineageTag: n_all
+		sourceColumn: n_all
+
+		annotation SummarizationSetBy = User
+
+	/// 届け出が揃っていない四半期を含む年なら true
+	column provisional
+		dataType: boolean
+		summarizeBy: none
+		lineageTag: 0def7f68-2f1b-485f-a927-1ef720af07ec
+		sourceLineageTag: provisional
+		sourceColumn: provisional
+
+		annotation SummarizationSetBy = User
+
+	partition agg_res_year = entity
+		mode: directLake
+		source
+			entityName: agg_res_year
+			expressionSource: 'DirectLake - lh_flood_price'
+

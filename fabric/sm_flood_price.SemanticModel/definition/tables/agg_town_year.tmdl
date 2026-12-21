@@ -1,0 +1,74 @@
+/// 町 × 取引年 × 種類ごとの住宅用の取引件数（町のパネルの年ごとの棒）
+table agg_town_year
+	lineageTag: bd94b55c-0e7a-4eb2-9512-dcaac043d34b
+	sourceLineageTag: [dbo].[agg_town_year]
+
+	/// 町コード（市区町村コード5桁＋e-Stat の町の番号4桁）
+	column town_code
+		dataType: string
+		summarizeBy: none
+		lineageTag: 2e1901a4-7697-422d-a541-bdd58568a1e8
+		sourceLineageTag: town_code
+		sourceColumn: town_code
+
+		annotation SummarizationSetBy = User
+
+	/// 取引年
+	column trade_year
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		lineageTag: 551da00f-662f-4ef2-8b24-a5af16d6a59a
+		sourceLineageTag: trade_year
+		sourceColumn: trade_year
+
+		annotation SummarizationSetBy = User
+
+	/// 取引の種類（土地／土地と建物）
+	column kind
+		dataType: string
+		summarizeBy: none
+		lineageTag: c6f41c10-a62a-4d97-97dd-8691ce4820fb
+		sourceLineageTag: kind
+		sourceColumn: kind
+
+		annotation SummarizationSetBy = User
+
+	/// 住宅用の取引件数（件）
+	column n_res
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: 0e11d8af-7ce0-4019-8386-3c630f786ddd
+		sourceLineageTag: n_res
+		sourceColumn: n_res
+
+		annotation SummarizationSetBy = User
+
+	/// 全取引件数（件、除外する取引を除く）
+	column n_all
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: 084de82a-12d0-4b12-b07f-626eed9d9b8a
+		sourceLineageTag: n_all
+		sourceColumn: n_all
+
+		annotation SummarizationSetBy = User
+
+	/// 届け出が揃っていない四半期を含む年なら true
+	column provisional
+		dataType: boolean
+		summarizeBy: none
+		lineageTag: 06ae1e60-8fd3-466a-87d8-3413dae478d2
+		sourceLineageTag: provisional
+		sourceColumn: provisional
+
+		annotation SummarizationSetBy = User
+
+	partition agg_town_year = entity
+		mode: directLake
+		source
+			entityName: agg_town_year
+			expressionSource: 'DirectLake - lh_flood_price'
+

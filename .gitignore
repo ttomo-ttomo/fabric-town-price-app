@@ -1,0 +1,56 @@
+# データは Git に入れない（OneLake に置く）
+data/*
+*.csv
+*.zip
+*.geojson
+*.shp
+*.shx
+*.dbf
+*.prj
+*.cpg
+*.parquet
+*.xlsx
+# 例外: 取引価格の静止点（デモ用に 1 回だけダウンロードした zip）だけは入れる（#2）
+!data/raw/
+data/raw/*
+!data/raw/tx/
+data/raw/tx/*
+!data/raw/tx/*.zip
+!data/raw/tx/README.md
+!data/raw/tx_house/
+data/raw/tx_house/*
+!data/raw/tx_house/*.zip
+!data/raw/tx_house/README.md
+!data/raw/tx_land/
+data/raw/tx_land/*
+!data/raw/tx_land/*.zip
+!data/raw/tx_land/README.md
+
+# 秘密情報（API キーなど）
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+venv/
+.ipynb_checkpoints/
+
+# Fabric CLI / fabric-cicd のローカルログ
+*.log
+.fab/
+
+# Node（Fabric app / rayfin）
+node_modules/
+dist/
+
+# OS / エディタ
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

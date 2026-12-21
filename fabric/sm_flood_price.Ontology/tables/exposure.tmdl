@@ -1,0 +1,79 @@
+/// 浸水影響（町 × 河川）。その河川の浸水想定区域が町にかかる割合（浸水深区分ごと）
+table exposure
+	lineageTag: 106b46c4-248f-4c23-aed9-0ce0019da781
+	sourceLineageTag: 939a9a3f-41f2-47fd-b9a1-a3fb9d59ec92
+
+	/// 町コード（市区町村コード5桁＋e-Stat の町の番号4桁）
+	column town_code
+		dataType: string
+		lineageTag: 226672c8-917b-49d3-9fd2-4421a4b86f59
+		sourceLineageTag: dc928145-f5c2-4612-95bf-f793a9230352
+		sourceColumn: town_code
+
+	/// 河川コード（国土数値情報 A31a）
+	column river_code
+		dataType: string
+		lineageTag: 4376ba17-785d-4001-be16-5154a0a32519
+		sourceLineageTag: 2c0fd8fa-c40a-4d4d-a91b-e625736169f1
+		sourceColumn: river_code
+
+	/// 浸水想定区域にかかる面積（㎡）
+	column flood_area_m2
+		dataType: double
+		lineageTag: 455efb2d-5118-47c9-8c4a-6862b72853c9
+		sourceLineageTag: eac65a91-2609-494a-842d-08f7b1f7209c
+		sourceColumn: flood_area_m2
+
+	/// 浸水割合（%）。町の面積のうち浸水想定区域にかかる割合
+	column flood_ratio
+		dataType: double
+		lineageTag: 0ab0f5e5-2bb8-457d-8155-5b1023ea529a
+		sourceLineageTag: 395c16e0-3de3-4e33-bc42-b90ab39c8c50
+		sourceColumn: flood_ratio
+
+	/// この河川の区域のうち、町にかかる面積がいちばん広い浸水深区分
+	column depth_band
+		dataType: int64
+		lineageTag: ef73e034-4372-45d0-bb65-4c7533123481
+		sourceLineageTag: 72951d71-95c0-429b-9be2-e3c1ee4cbb49
+		sourceColumn: depth_band
+
+	/// 浸水深 0.5m未満の区域が町にかかる割合（%）
+	column ratio_band1
+		dataType: double
+		lineageTag: 0151aed1-4066-4850-b614-86a3debc0b41
+		sourceLineageTag: a9cef5a1-a2ad-4c2f-bba5-f4106fbe4d84
+		sourceColumn: ratio_band1
+
+	/// 浸水深 0.5〜3m の区域が町にかかる割合（%）
+	column ratio_band2
+		dataType: double
+		lineageTag: 1b557959-3aef-49aa-b843-4f02f4b9560e
+		sourceLineageTag: 4b955b81-2a2b-47ef-8c2c-e015e7d7164b
+		sourceColumn: ratio_band2
+
+	/// 浸水深 3m以上の区域が町にかかる割合（%）
+	column ratio_band3
+		dataType: double
+		lineageTag: 2004f669-2577-48ef-8a88-3fdc42936f56
+		sourceLineageTag: 8ccfdcdc-178d-468e-82eb-75f9d5b975e6
+		sourceColumn: ratio_band3
+
+	partition exposure-partition = entity
+		mode: directQuery
+		source
+			entityName: exposure
+			expressionSource: 'DirectQuery to AS - 00000000-0000-0000-0000-000000000001/00000000-0000-0000-0000-000000000003'
+
+		annotation ONT_WorkspaceId = 00000000-0000-0000-0000-000000000001
+
+		annotation ONT_ItemId = 00000000-0000-0000-0000-000000000003
+
+		annotation ONT_ItemKind = Dataset
+
+		annotation ONT_ItemName = sm_flood_price
+
+		annotation ONT_WorkspaceName = fabric-flood-price-iq
+
+		annotation ONT_PinnedAtUtc = 2026-12-19T01:45:45.3686442+00:00
+

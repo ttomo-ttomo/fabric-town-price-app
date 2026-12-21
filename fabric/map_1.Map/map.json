@@ -1,0 +1,52 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/map/definition/2.1.0/schema.json",
+    "basemap": {},
+    "dataSources": [
+        {
+            "datasourceId": "00000000-0000-0000-0000-000000000002",
+            "item": {
+                "workspaceId": "00000000-0000-0000-0000-000000000001",
+                "itemId": "00000000-0000-0000-0000-000000000002"
+            }
+        }
+    ],
+    "iconSources": [],
+    "layerSources": [
+        {
+            "id": "c22c6410-be47-4dba-8233-64841f722068",
+            "name": "flood_depth_band",
+            "type": "geojson",
+            "datasourceId": "00000000-0000-0000-0000-000000000002",
+            "relativePath": "Files/map/flood_depth_band.geojson"
+        },
+        {
+            "id": "a89eb271-256e-4c36-a513-966f7a1e0562",
+            "name": "town_points",
+            "type": "geojson",
+            "datasourceId": "00000000-0000-0000-0000-000000000002",
+            "relativePath": "Files/map/town_points.geojson"
+        }
+    ],
+    "layerSettings": [
+        {
+            "id": "69f8208e-0133-4403-ad5a-bc3c6568d21a",
+            "name": "town_points",
+            "sourceId": "a89eb271-256e-4c36-a513-966f7a1e0562",
+            "options": {
+                "color": "#57811B",
+                "type": "vector",
+                "visible": true
+            }
+        },
+        {
+            "id": "c8b283df-e832-4905-8149-345ae1dce4bb",
+            "name": "flood_depth_band",
+            "sourceId": "c22c6410-be47-4dba-8233-64841f722068",
+            "options": {
+                "color": "#3A96DD",
+                "type": "vector",
+                "visible": true
+            }
+        }
+    ]
+}

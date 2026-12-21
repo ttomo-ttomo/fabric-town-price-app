@@ -1,0 +1,62 @@
+/// 河川（庄内川水系のうち浸水想定区域を取り込んだ5河川）
+table dim_river
+	lineageTag: 2427df3d-938b-437a-b322-56f25a7f1424
+	sourceLineageTag: [dbo].[dim_river]
+
+	/// 河川コード（国土数値情報 A31a）
+	column river_code
+		dataType: string
+		summarizeBy: none
+		lineageTag: 386f5509-7cc4-4ef2-aef4-ad6405ab6377
+		sourceLineageTag: river_code
+		sourceColumn: river_code
+
+		annotation SummarizationSetBy = User
+
+	/// 河川名
+	column river_name
+		dataType: string
+		summarizeBy: none
+		lineageTag: da522697-75d9-4b45-ab4b-ae12baba3170
+		sourceLineageTag: river_name
+		sourceColumn: river_name
+
+		annotation SummarizationSetBy = User
+
+	/// 管理者のコード
+	column manager_code
+		dataType: string
+		summarizeBy: none
+		lineageTag: 5713b161-51ab-40c2-bf0a-16cc254d0911
+		sourceLineageTag: manager_code
+		sourceColumn: manager_code
+
+		annotation SummarizationSetBy = User
+
+	/// 管理者（国・県）
+	column manager_name
+		dataType: string
+		summarizeBy: none
+		lineageTag: 7cc7e021-ecf2-4f21-88c3-d5bbf16c1b93
+		sourceLineageTag: manager_name
+		sourceColumn: manager_name
+
+		annotation SummarizationSetBy = User
+
+	/// 浸水割合10%以上でかかる町の数
+	column n_towns_exposed
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: 68b273f0-8b66-4cba-9f45-7553a69bd595
+		sourceLineageTag: n_towns_exposed
+		sourceColumn: n_towns_exposed
+
+		annotation SummarizationSetBy = User
+
+	partition dim_river = entity
+		mode: directLake
+		source
+			entityName: dim_river
+			expressionSource: 'DirectLake - lh_flood_price'
+

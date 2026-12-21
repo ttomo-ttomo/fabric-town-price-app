@@ -1,0 +1,40 @@
+id: app-1
+name: App_1
+version: 1.0.0
+services:
+  auth:
+    enabled: true
+    fabric:
+      enabled: true
+      externalEntraExchange: true
+    password:
+      enabled: false
+    allowedRedirectUris:
+      - http://localhost:5173
+      - http://127.0.0.1:5173
+      - https://YOUR-APP.webapp.fabricapps.net
+  data:
+    enabled: true
+    path: packages/data
+    buildCommand: npm run build
+    dialect: mssql
+  staticHosting:
+    enabled: true
+    path: packages/frontend
+    folder: dist
+    buildCommand: npm run build:fabric
+    indexDocument: index.html
+    assetAccess: public
+    embedded:
+      only: false
+  storage:
+    enabled: false
+  functions:
+    enabled: true
+    path: "packages/functions"
+    buildCommand: "npm run build"
+    auth:
+      type: "application"
+secrets:
+  - name: DATA_AGENT_MCP_URL
+    description: "公開した Data Agent（da town price）の MCP エンドポイント（specs/009）"

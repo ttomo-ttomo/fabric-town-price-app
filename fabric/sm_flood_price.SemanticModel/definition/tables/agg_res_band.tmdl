@@ -1,0 +1,142 @@
+/// 浸水深区分ごとの住宅用の取引（specs/004）。件数と割合、区域内の区分は2つの相手（all＝流域の区域外すべて／station＝同じ最寄駅の区域外の町）との割合の差と、町を選び直すブートストラップ（1,000回）の90%範囲。区域外（band 0）は1行で comparison は空
+table agg_res_band
+	lineageTag: ba0fe466-7db9-4fcd-aa14-6a085975f15d
+	sourceLineageTag: [dbo].[agg_res_band]
+
+	/// 浸水深区分（0 区域外／1 0.5m未満／2 0.5〜3m／3 3m以上）。区域外の行は浸水割合10%未満の町を含む
+	column band
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		lineageTag: c0eb85da-5bf5-4bd2-8de6-64abcb6602c0
+		sourceLineageTag: band
+		sourceColumn: band
+
+		annotation SummarizationSetBy = User
+
+	/// 比べる相手（all 流域の区域外すべて／station 同じ最寄駅の区域外の町）。区域外の行は空
+	column comparison
+		dataType: string
+		summarizeBy: none
+		lineageTag: 159f2574-2a46-49f4-8895-cd5ec55df320
+		sourceLineageTag: comparison
+		sourceColumn: comparison
+
+		annotation SummarizationSetBy = User
+
+	/// 住宅用の取引件数（件、土地）
+	column n_res_land
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: e9e69291-b8b2-4402-b176-f886e28aaef9
+		sourceLineageTag: n_res_land
+		sourceColumn: n_res_land
+
+		annotation SummarizationSetBy = User
+
+	/// 住宅用の取引件数（件、土地と建物）
+	column n_res_house
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: 8dc9fe31-9e63-4306-a566-74ee618f4371
+		sourceLineageTag: n_res_house
+		sourceColumn: n_res_house
+
+		annotation SummarizationSetBy = User
+
+	/// 全取引件数（件、除外する取引を除く）
+	column n_all
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: b0e14013-c7a4-4974-949d-535bd5a699d6
+		sourceLineageTag: n_all
+		sourceColumn: n_all
+
+		annotation SummarizationSetBy = User
+
+	/// 住宅用の割合（0〜1）。station の行は相手のいる町だけで数えた割合
+	column share
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: none
+		lineageTag: ae55de2a-3ec7-4ce9-9e7d-aaa3ac86ff68
+		sourceLineageTag: share
+		sourceColumn: share
+
+		annotation SummarizationSetBy = User
+
+	/// 相手の住宅用の割合（0〜1）
+	column ref_share
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: none
+		lineageTag: 2985043d-630f-4607-ab0c-b8037bc4b81d
+		sourceLineageTag: ref_share
+		sourceColumn: ref_share
+
+		annotation SummarizationSetBy = User
+
+	/// 割合の差（0〜1）＝share－ref_share
+	column diff
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: none
+		lineageTag: 52587e93-6f8a-47fc-aefa-b2d9ed497e81
+		sourceLineageTag: diff
+		sourceColumn: diff
+
+		annotation SummarizationSetBy = User
+
+	/// 割合の差の90%範囲の下限（0〜1）
+	column diff_low
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: none
+		lineageTag: e014b3a4-356d-4618-b8ef-a2ee43687d1a
+		sourceLineageTag: diff_low
+		sourceColumn: diff_low
+
+		annotation SummarizationSetBy = User
+
+	/// 割合の差の90%範囲の上限（0〜1）
+	column diff_high
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: none
+		lineageTag: b1ab2503-2d33-4545-900a-9b90b475f8b7
+		sourceLineageTag: diff_high
+		sourceColumn: diff_high
+
+		annotation SummarizationSetBy = User
+
+	/// 区分の町の数
+	column n_towns
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: 0f3dc182-3c04-402d-8e13-e324aee3c20e
+		sourceLineageTag: n_towns
+		sourceColumn: n_towns
+
+		annotation SummarizationSetBy = User
+
+	/// 相手の町の数
+	column n_ref_towns
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: 02226b7f-28c8-433e-8347-9b80bcd6858f
+		sourceLineageTag: n_ref_towns
+		sourceColumn: n_ref_towns
+
+		annotation SummarizationSetBy = User
+
+	partition agg_res_band = entity
+		mode: directLake
+		source
+			entityName: agg_res_band
+			expressionSource: 'DirectLake - lh_flood_price'
+

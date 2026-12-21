@@ -1,0 +1,16 @@
+model Model
+
+ref table dim_river
+ref table dim_station
+ref table dim_town
+ref table exposure
+ref table fact_tx
+ref table dim_depth_band
+ref table rel_town_station
+ref table rel_town_adjacent
+ref table agg_res_band
+ref table agg_res_year
+ref table agg_town_year
+ref table agg_people_band
+
+ref namespace default

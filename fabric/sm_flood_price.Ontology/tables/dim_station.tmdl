@@ -1,0 +1,58 @@
+/// 駅（取引CSVの「最寄駅：名称」の表記のまま）。駅の座標は持たない
+table dim_station
+	lineageTag: 6ced7652-b7b6-41f9-88fa-d42915c42aa2
+	sourceLineageTag: 8e3417cb-7a89-48ea-9778-a70faf9c9ed6
+
+	/// 駅のキー（取引CSVの最寄駅の名称そのまま。例「春日井(ＪＲ)」）
+	column station_key
+		dataType: string
+		lineageTag: d09e5774-d3c5-444b-9ca4-9569963ef998
+		sourceLineageTag: c96f9ca2-8885-4b09-9ac9-e7b6cb92059c
+		sourceColumn: station_key
+
+	/// 最寄駅の名称（取引CSVの表記）
+	column station_name
+		dataType: string
+		lineageTag: 0c063257-3601-4247-bd2d-218dd79f660a
+		sourceLineageTag: a19c48ea-34bb-45b3-b16d-4cf9c7f2ba6f
+		sourceColumn: station_name
+
+	/// この駅が最寄駅の取引件数（件）
+	column n_tx
+		dataType: int64
+		lineageTag: 8183e275-cd80-42a9-87ec-5b22930aa89f
+		sourceLineageTag: d8f4268e-e405-49c2-86f0-4e03682d8e35
+		sourceColumn: n_tx
+
+	/// 駅までの距離（分）の中央値
+	column median_minutes
+		dataType: double
+		lineageTag: c6a359fa-cc67-48db-ba85-ba3941cb44e6
+		sourceLineageTag: 7b953a09-7737-44a7-97c6-3b1e46b79aca
+		sourceColumn: median_minutes
+
+	/// この駅を最寄駅とする町の数
+	column n_towns_primary
+		dataType: int64
+		lineageTag: 7d67ff75-6f7a-41bc-8411-1a64e24e69e5
+		sourceLineageTag: f25e6f86-697c-41c2-bd7a-3a2c8b4b036e
+		sourceColumn: n_towns_primary
+
+	partition dim_station-partition = entity
+		mode: directQuery
+		source
+			entityName: dim_station
+			expressionSource: 'DirectQuery to AS - 00000000-0000-0000-0000-000000000001/00000000-0000-0000-0000-000000000003'
+
+		annotation ONT_WorkspaceId = 00000000-0000-0000-0000-000000000001
+
+		annotation ONT_ItemId = 00000000-0000-0000-0000-000000000003
+
+		annotation ONT_ItemKind = Dataset
+
+		annotation ONT_ItemName = sm_flood_price
+
+		annotation ONT_WorkspaceName = fabric-flood-price-iq
+
+		annotation ONT_PinnedAtUtc = 2026-12-19T01:45:45.3686442+00:00
+

@@ -1,0 +1,65 @@
+/// 浸水深区分 × 取引年 × 種類ごとの住宅用の取引件数（2016〜2026年）。未確定の四半期は数えず、その年に provisional を付ける
+table agg_res_year
+	lineageTag: 32926832-000d-4458-9028-6920c4da19d8
+	sourceLineageTag: 82382063-c0a5-417a-9890-3b638a8b6512
+
+	/// 浸水深区分
+	column band
+		dataType: int64
+		lineageTag: d40c1ece-3c28-49d4-9380-188d1d5d563b
+		sourceLineageTag: 253dd980-82f1-458b-955c-a4b392d504af
+		sourceColumn: band
+
+	/// 取引年
+	column trade_year
+		dataType: int64
+		lineageTag: f4a18778-8537-4689-bff5-8ac3d9fce112
+		sourceLineageTag: fbd431c7-b551-4e0f-b04b-e42d505944d6
+		sourceColumn: trade_year
+
+	/// 取引の種類（土地／土地と建物）
+	column kind
+		dataType: string
+		lineageTag: f58eba55-2d8a-444c-91d5-60bdb65789a7
+		sourceLineageTag: e281ec87-182b-4ae7-9fa6-d04a6e9e72ab
+		sourceColumn: kind
+
+	/// 住宅用の取引件数（件）
+	column n_res
+		dataType: int64
+		lineageTag: 84ad4572-895e-40ff-b202-b05639bb9a41
+		sourceLineageTag: a4d96a76-a82d-4332-a9c8-f8914b54bed7
+		sourceColumn: n_res
+
+	/// 全取引件数（件、除外する取引を除く）
+	column n_all
+		dataType: int64
+		lineageTag: f4e4433e-faf9-40f3-bc37-b24dfa7c7a7c
+		sourceLineageTag: a41d6225-a55d-45d3-b967-6f4ead2d0e41
+		sourceColumn: n_all
+
+	/// 届け出が揃っていない四半期を含む年なら true
+	column provisional
+		dataType: boolean
+		lineageTag: 8f7f9ec6-1729-4b8d-8af1-bacf72126dc0
+		sourceLineageTag: 0def7f68-2f1b-485f-a927-1ef720af07ec
+		sourceColumn: provisional
+
+	partition agg_res_year-partition = entity
+		mode: directQuery
+		source
+			entityName: agg_res_year
+			expressionSource: 'DirectQuery to AS - 00000000-0000-0000-0000-000000000001/00000000-0000-0000-0000-000000000003'
+
+		annotation ONT_WorkspaceId = 00000000-0000-0000-0000-000000000001
+
+		annotation ONT_ItemId = 00000000-0000-0000-0000-000000000003
+
+		annotation ONT_ItemKind = Dataset
+
+		annotation ONT_ItemName = sm_flood_price
+
+		annotation ONT_WorkspaceName = fabric-flood-price-iq
+
+		annotation ONT_PinnedAtUtc = 2026-12-19T01:45:45.3686442+00:00
+

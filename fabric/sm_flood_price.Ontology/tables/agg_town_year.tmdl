@@ -1,0 +1,65 @@
+/// 町 × 取引年 × 種類ごとの住宅用の取引件数（町のパネルの年ごとの棒）
+table agg_town_year
+	lineageTag: c9e80158-c614-4a98-8ab7-a098cef613fa
+	sourceLineageTag: bd94b55c-0e7a-4eb2-9512-dcaac043d34b
+
+	/// 町コード（市区町村コード5桁＋e-Stat の町の番号4桁）
+	column town_code
+		dataType: string
+		lineageTag: 2a962d79-55c8-44e1-bc93-9d16f441a263
+		sourceLineageTag: 2e1901a4-7697-422d-a541-bdd58568a1e8
+		sourceColumn: town_code
+
+	/// 取引年
+	column trade_year
+		dataType: int64
+		lineageTag: bc74bacc-ded2-4d00-8e47-5b8d8e87fd10
+		sourceLineageTag: 551da00f-662f-4ef2-8b24-a5af16d6a59a
+		sourceColumn: trade_year
+
+	/// 取引の種類（土地／土地と建物）
+	column kind
+		dataType: string
+		lineageTag: 55bb8010-06b0-4117-9e92-b846f6fde9e3
+		sourceLineageTag: c6f41c10-a62a-4d97-97dd-8691ce4820fb
+		sourceColumn: kind
+
+	/// 住宅用の取引件数（件）
+	column n_res
+		dataType: int64
+		lineageTag: 28cb5814-12bb-481d-accc-c4e3163fbc8d
+		sourceLineageTag: 0e11d8af-7ce0-4019-8386-3c630f786ddd
+		sourceColumn: n_res
+
+	/// 全取引件数（件、除外する取引を除く）
+	column n_all
+		dataType: int64
+		lineageTag: dd3b8f7b-5aa6-430c-9166-7fefae526525
+		sourceLineageTag: 084de82a-12d0-4b12-b07f-626eed9d9b8a
+		sourceColumn: n_all
+
+	/// 届け出が揃っていない四半期を含む年なら true
+	column provisional
+		dataType: boolean
+		lineageTag: 881e3902-afac-4e4b-8430-60e105d81446
+		sourceLineageTag: 06ae1e60-8fd3-466a-87d8-3413dae478d2
+		sourceColumn: provisional
+
+	partition agg_town_year-partition = entity
+		mode: directQuery
+		source
+			entityName: agg_town_year
+			expressionSource: 'DirectQuery to AS - 00000000-0000-0000-0000-000000000001/00000000-0000-0000-0000-000000000003'
+
+		annotation ONT_WorkspaceId = 00000000-0000-0000-0000-000000000001
+
+		annotation ONT_ItemId = 00000000-0000-0000-0000-000000000003
+
+		annotation ONT_ItemKind = Dataset
+
+		annotation ONT_ItemName = sm_flood_price
+
+		annotation ONT_WorkspaceName = fabric-flood-price-iq
+
+		annotation ONT_PinnedAtUtc = 2026-12-19T01:45:45.3686442+00:00
+

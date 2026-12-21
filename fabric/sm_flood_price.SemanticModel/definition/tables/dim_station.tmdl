@@ -1,0 +1,64 @@
+/// 駅（取引CSVの「最寄駅：名称」の表記のまま）。駅の座標は持たない
+table dim_station
+	lineageTag: 8e3417cb-7a89-48ea-9778-a70faf9c9ed6
+	sourceLineageTag: [dbo].[dim_station]
+
+	/// 駅のキー（取引CSVの最寄駅の名称そのまま。例「春日井(ＪＲ)」）
+	column station_key
+		dataType: string
+		summarizeBy: none
+		lineageTag: c96f9ca2-8885-4b09-9ac9-e7b6cb92059c
+		sourceLineageTag: station_key
+		sourceColumn: station_key
+
+		annotation SummarizationSetBy = User
+
+	/// 最寄駅の名称（取引CSVの表記）
+	column station_name
+		dataType: string
+		summarizeBy: none
+		lineageTag: a19c48ea-34bb-45b3-b16d-4cf9c7f2ba6f
+		sourceLineageTag: station_name
+		sourceColumn: station_name
+
+		annotation SummarizationSetBy = User
+
+	/// この駅が最寄駅の取引件数（件）
+	column n_tx
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: d8f4268e-e405-49c2-86f0-4e03682d8e35
+		sourceLineageTag: n_tx
+		sourceColumn: n_tx
+
+		annotation SummarizationSetBy = User
+
+	/// 駅までの距離（分）の中央値
+	column median_minutes
+		dataType: double
+		formatString: 0
+		summarizeBy: none
+		lineageTag: 7b953a09-7737-44a7-97c6-3b1e46b79aca
+		sourceLineageTag: median_minutes
+		sourceColumn: median_minutes
+
+		annotation SummarizationSetBy = User
+
+	/// この駅を最寄駅とする町の数
+	column n_towns_primary
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: f25e6f86-697c-41c2-bd7a-3a2c8b4b036e
+		sourceLineageTag: n_towns_primary
+		sourceColumn: n_towns_primary
+
+		annotation SummarizationSetBy = User
+
+	partition dim_station = entity
+		mode: directLake
+		source
+			entityName: dim_station
+			expressionSource: 'DirectLake - lh_flood_price'
+

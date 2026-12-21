@@ -1,0 +1,107 @@
+/// 市区町村ごとの名寄せ結果（取引の地区名を町に結びつけられたか）
+table qa_town_match
+	lineageTag: c75a2f67-302c-4c3f-a157-904a33bf6e3e
+	sourceLineageTag: [dbo].[qa_town_match]
+
+	/// 市区町村コード（5桁）
+	column city_code
+		dataType: string
+		summarizeBy: none
+		lineageTag: 21c6fa6d-e308-4015-a7a6-d60e1bb6449c
+		sourceLineageTag: city_code
+		sourceColumn: city_code
+
+		annotation SummarizationSetBy = User
+
+	/// 市区町村名
+	column city_name
+		dataType: string
+		summarizeBy: none
+		lineageTag: 531a7b04-a309-4241-9cea-ca587b50ff0d
+		sourceLineageTag: city_name
+		sourceColumn: city_name
+
+		annotation SummarizationSetBy = User
+
+	/// 取引件数（件）
+	column n_tx
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: d343bf96-3c14-497b-97d0-b8115ce7c104
+		sourceLineageTag: n_tx
+		sourceColumn: n_tx
+
+		annotation SummarizationSetBy = User
+
+	/// そのまま一致した件数
+	column n_exact
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: 88829ce5-4be1-4367-afbd-815a2401919a
+		sourceLineageTag: n_exact
+		sourceColumn: n_exact
+
+		annotation SummarizationSetBy = User
+
+	/// 表記の揺れをそろえて一致した件数
+	column n_key
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: 0cd5421a-8612-40ba-a204-3e48d9ad1a3c
+		sourceLineageTag: n_key
+		sourceColumn: n_key
+
+		annotation SummarizationSetBy = User
+
+	/// e-Stat 側の大きい単位に結びつけた件数
+	column n_prefix
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: b40768a2-c1a4-48cb-b34f-b7660ca8ed57
+		sourceLineageTag: n_prefix
+		sourceColumn: n_prefix
+
+		annotation SummarizationSetBy = User
+
+	/// 住居表示前の町名で結びつけた件数
+	column n_old
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: 4a1c7584-552e-4d26-aebb-ed6694909f1a
+		sourceLineageTag: n_old
+		sourceColumn: n_old
+
+		annotation SummarizationSetBy = User
+
+	/// 結びつかなかった件数
+	column n_unmatched
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: 2b3eeecd-0f90-4346-9cad-73685ce667eb
+		sourceLineageTag: n_unmatched
+		sourceColumn: n_unmatched
+
+		annotation SummarizationSetBy = User
+
+	/// 結びつかなかった地区名
+	column unmatched_names
+		dataType: string
+		summarizeBy: none
+		lineageTag: 8d093c68-8b51-4b14-83a2-abea50655d51
+		sourceLineageTag: unmatched_names
+		sourceColumn: unmatched_names
+
+		annotation SummarizationSetBy = User
+
+	partition qa_town_match = entity
+		mode: directLake
+		source
+			entityName: qa_town_match
+			expressionSource: 'DirectLake - lh_flood_price'
+

@@ -1,0 +1,58 @@
+/// 浸水深区分（0 区域外／1 0.5m未満 床下相当／2 0.5〜3m 1階床上相当／3 3m以上 2階床上相当）。先行研究の区切りに合わせた
+table dim_depth_band
+	lineageTag: fc5995aa-8e06-4fb2-9049-15b6a5ae1d27
+	sourceLineageTag: 3a521a77-4558-4cb3-b771-03e9f75c0168
+
+	/// 浸水深区分のキー（0〜3）
+	column depth_band_key
+		dataType: int64
+		lineageTag: b500e86d-4b64-44e8-a617-4e1f2445356b
+		sourceLineageTag: 4eb3bbd0-e775-4ba4-82cf-860d1418b7dc
+		sourceColumn: depth_band_key
+
+	/// 浸水深区分の名前
+	column depth_band_label
+		dataType: string
+		lineageTag: d23b25db-dfbf-44d9-b46f-2e6950ba6975
+		sourceLineageTag: 4bfb98ff-abe4-4825-8fa9-1f691c84c74f
+		sourceColumn: depth_band_label
+
+	/// 目安（床下相当など）
+	column depth_band_note
+		dataType: string
+		lineageTag: 6d331786-0b62-437d-a362-9afcc5a6115f
+		sourceLineageTag: 402e09d2-2477-461e-8304-a347f26165a3
+		sourceColumn: depth_band_note
+
+	/// 浸水深の下限（m）
+	column lower_m
+		dataType: double
+		lineageTag: 77d56eb0-df2d-4326-b8d2-a7e5aa034bd6
+		sourceLineageTag: 0277bd4a-97d6-4ed9-952a-425bbf689645
+		sourceColumn: lower_m
+
+	/// 浸水深の上限（m）。3m以上は空
+	column upper_m
+		dataType: double
+		lineageTag: 12c47c66-a32c-4239-89ae-94131190af4e
+		sourceLineageTag: f18f859e-5b8d-4bce-b756-1257f3eeb94d
+		sourceColumn: upper_m
+
+	partition dim_depth_band-partition = entity
+		mode: directQuery
+		source
+			entityName: dim_depth_band
+			expressionSource: 'DirectQuery to AS - 00000000-0000-0000-0000-000000000001/00000000-0000-0000-0000-000000000003'
+
+		annotation ONT_WorkspaceId = 00000000-0000-0000-0000-000000000001
+
+		annotation ONT_ItemId = 00000000-0000-0000-0000-000000000003
+
+		annotation ONT_ItemKind = Dataset
+
+		annotation ONT_ItemName = sm_flood_price
+
+		annotation ONT_WorkspaceName = fabric-flood-price-iq
+
+		annotation ONT_PinnedAtUtc = 2026-12-19T01:45:45.3686442+00:00
+

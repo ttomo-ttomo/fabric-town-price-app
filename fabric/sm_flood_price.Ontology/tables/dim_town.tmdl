@@ -1,0 +1,212 @@
+/// 町（取引CSVの地区名の単位。e-Stat の小地域をこの単位にまとめた）。浸水割合と代表浸水深区分を持つ。キーは town_code
+table dim_town
+	lineageTag: 1b37fd88-bc02-4993-ad28-5054aa39c84d
+	sourceLineageTag: 0f45fa3d-88b1-4646-b8c6-e9797d3df2b7
+
+	/// 町コード（市区町村コード5桁＋e-Stat の町の番号4桁）
+	column town_code
+		dataType: string
+		lineageTag: b8314f74-fddc-4fe3-a53c-fcf7437e5353
+		sourceLineageTag: 0f9419e8-2b9b-4a53-9b78-77cebd04a714
+		sourceColumn: town_code
+
+	/// 市区町村コード（5桁）
+	column city_code
+		dataType: string
+		lineageTag: f10e8a40-14c7-4083-9cf7-44c84f90d589
+		sourceLineageTag: 5c02921f-78bf-4e4d-9bf7-cf04c878c6d5
+		sourceColumn: city_code
+
+	/// 市区町村名
+	column city_name
+		dataType: string
+		lineageTag: 6b2e8df5-8339-4452-b277-21c6eac2153a
+		sourceLineageTag: 14baafdf-485e-42da-8327-39d9fd37d91d
+		sourceColumn: city_name
+
+	/// 町名（取引CSVの地区名の表記）
+	column town_name
+		dataType: string
+		lineageTag: 90a3f89d-215f-4b57-a557-9e9210b78897
+		sourceLineageTag: 5fb54034-b07d-442b-ae10-76240da78642
+		sourceColumn: town_name
+
+	/// 名寄せのキー（表記の揺れをそろえた町名）
+	column town_key
+		dataType: string
+		lineageTag: 41356953-8e83-47d4-ae5f-a2f24e8185d1
+		sourceLineageTag: 2868bec8-2b92-46e2-a6de-360f2a81b6ab
+		sourceColumn: town_key
+
+	/// まとめた e-Stat の小地域の数
+	column n_small_areas
+		dataType: int64
+		lineageTag: 7b467c63-5205-43ec-885b-d35b2c2e2401
+		sourceLineageTag: f82dba17-70d5-4f3f-be14-d8903ce55105
+		sourceColumn: n_small_areas
+
+	/// まとめた e-Stat の小地域のコード
+	column key_codes
+		dataType: string
+		lineageTag: 50b5f56e-4a60-482f-8a0c-2d2ec6b26917
+		sourceLineageTag: 7c8e34c8-bc5a-4190-852c-2701e8fa932f
+		sourceColumn: key_codes
+
+	/// 面積（㎡）
+	column area_m2
+		dataType: double
+		lineageTag: 7ec36b74-0eaa-46dc-a8f8-295e17a3ca45
+		sourceLineageTag: 736381d1-307f-47eb-8434-ce7f83ad63f1
+		sourceColumn: area_m2
+
+	/// 町の中心の緯度（町の外に出る形は町の中の点）
+	column center_lat
+		dataType: double
+		lineageTag: 59e4c22d-1541-4a6a-95a8-8c5edaa3d887
+		sourceLineageTag: 3c4e17e9-0fd9-4419-a666-6c1d2fe4af35
+		sourceColumn: center_lat
+
+	/// 町の中心の経度（町の外に出る形は町の中の点）
+	column center_lon
+		dataType: double
+		lineageTag: 7f609082-d1a0-44c4-9eef-b040343d4918
+		sourceLineageTag: 40cedb6b-1158-4644-9b3f-ed4c625ea9c0
+		sourceColumn: center_lon
+
+	/// 取引件数（件、除外する取引を含む）
+	column n_tx
+		dataType: int64
+		lineageTag: 938949d3-05b1-4f2f-a128-b2b3a9c893d5
+		sourceLineageTag: 319aca8b-3e12-4f97-9737-491f22abfad3
+		sourceColumn: n_tx
+
+	/// 取引件数（件、除外する取引を除く）
+	column n_tx_valid
+		dataType: int64
+		lineageTag: b4652230-342c-4126-941b-0ddf81fd3f39
+		sourceLineageTag: 9ce5bda9-000e-4545-ba3f-08ac3b8f1b45
+		sourceColumn: n_tx_valid
+
+	/// 浸水想定区域にかかる面積（㎡）
+	column flood_area_m2
+		dataType: double
+		lineageTag: 74ed4434-d7e4-4503-b859-2e34e9e68d87
+		sourceLineageTag: 543d6b2b-aed5-47ef-9309-e88370621b0a
+		sourceColumn: flood_area_m2
+
+	/// 浸水割合（%）。町の面積のうち浸水想定区域にかかる割合
+	column flood_ratio
+		dataType: double
+		lineageTag: 6c7443ab-8b10-441e-ac1a-2c6d66e03b6b
+		sourceLineageTag: 8daa35f1-379c-407a-8fe5-23f2f6102cbe
+		sourceColumn: flood_ratio
+
+	/// 代表浸水深区分。町のうち浸水想定区域にかかる部分で、面積がいちばん広い区分（区域外は 0）
+	column depth_band
+		dataType: int64
+		lineageTag: ab7a7236-bb8c-49a7-a82e-3a626d847374
+		sourceLineageTag: 4831c56f-ef4d-402c-b659-46358ada9d4b
+		sourceColumn: depth_band
+
+	/// 浸水深 0.5m未満の区域が町にかかる割合（%）
+	column ratio_band1
+		dataType: double
+		lineageTag: 7030a74a-c7d9-4926-b22a-8f8dcc7a4a89
+		sourceLineageTag: 34aefa93-95dc-4dce-8aee-8219af00047a
+		sourceColumn: ratio_band1
+
+	/// 浸水深 0.5〜3m の区域が町にかかる割合（%）
+	column ratio_band2
+		dataType: double
+		lineageTag: 4d832b14-f5dc-4af6-bcf3-867d020ebefd
+		sourceLineageTag: e1ef0694-afe6-405d-bcf4-16e9a52fc7bc
+		sourceColumn: ratio_band2
+
+	/// 浸水深 3m以上の区域が町にかかる割合（%）
+	column ratio_band3
+		dataType: double
+		lineageTag: 2f7a3ce7-913f-4b57-9bf0-c1899b1a2f10
+		sourceLineageTag: f5dea80f-86d7-4653-ad20-21336d5a9f14
+		sourceColumn: ratio_band3
+
+	/// 区域にかかる（浸水割合10%以上）／わずか（0%より大きく10%未満。比較に入れない）／区域外（0%）
+	column exposure_class
+		dataType: string
+		lineageTag: 68e9b4b0-e9eb-407b-8cf4-2b5d50db1a14
+		sourceLineageTag: e4730669-4817-4e31-8c72-45e8790b4dbc
+		sourceColumn: exposure_class
+
+	/// 形（WKT、緯度経度 EPSG:6668）。地図用で表には出さない
+	column geometry_wkt
+		dataType: string
+		lineageTag: d2eff395-2e9f-4fdc-b992-da949f6f1210
+		sourceLineageTag: 059b6dc4-dbf5-4b41-8f28-6f1c4f36324a
+		sourceColumn: geometry_wkt
+
+	/// 取引件数（件、除外する取引を除く。住宅用の割合の分母）
+	column n_all_tx
+		dataType: int64
+		lineageTag: d82f7e72-ba7f-4e01-9e2b-ef5fd1a12449
+		sourceLineageTag: 37ece3d0-54f3-4e13-9799-c3a693ac7b50
+		sourceColumn: n_all_tx
+
+	/// 住宅用の取引件数（件、土地。今後の利用目的＝住宅）
+	column n_res_land
+		dataType: int64
+		lineageTag: 6c5860e1-6f93-4d8b-98ca-47cf3d2a3336
+		sourceLineageTag: ee4425a0-8455-4743-9e41-ef3a31366645
+		sourceColumn: n_res_land
+
+	/// 住宅用の取引件数（件、土地と建物。建物の用途＝住宅）
+	column n_res_house
+		dataType: int64
+		lineageTag: fdb346f8-a963-4116-a972-67492251653f
+		sourceLineageTag: f045de36-9816-41a0-9ab1-0b0d6c57e873
+		sourceColumn: n_res_house
+
+	/// 人口（人、国勢調査2020）
+	column population
+		dataType: int64
+		lineageTag: e3b1345d-668f-4442-8503-778090dad6bd
+		sourceLineageTag: 400dc01f-d230-45ae-a186-c751398d5805
+		sourceColumn: population
+
+	/// 世帯数（国勢調査2020）
+	column households
+		dataType: int64
+		lineageTag: dce1e181-ff8e-426a-b659-d02d601a5e0a
+		sourceLineageTag: ca0c98e7-34e5-4861-926b-3f6f51cf9833
+		sourceColumn: households
+
+	/// 国勢調査で年齢の数字が伏せられた小地域を含むなら true
+	column age_hidden
+		dataType: boolean
+		lineageTag: 9e5b3f4b-1f92-4336-871a-b731c6317244
+		sourceLineageTag: 8969b658-5885-4efa-a177-573cebc384eb
+		sourceColumn: age_hidden
+
+	/// 65歳以上の人口（人、国勢調査2020）。年齢が伏せられた小地域を含む町は空
+	column age65
+		dataType: int64
+		lineageTag: 639bbaf1-5133-4b37-a079-c15569f1ed37
+		sourceLineageTag: b2efb3a3-b8e9-4a65-a63b-859efef6942e
+		sourceColumn: age65
+
+	partition dim_town-partition = entity
+		mode: directQuery
+		source
+			entityName: dim_town
+			expressionSource: 'DirectQuery to AS - 00000000-0000-0000-0000-000000000001/00000000-0000-0000-0000-000000000003'
+
+		annotation ONT_WorkspaceId = 00000000-0000-0000-0000-000000000001
+
+		annotation ONT_ItemId = 00000000-0000-0000-0000-000000000003
+
+		annotation ONT_ItemKind = Dataset
+
+		annotation ONT_ItemName = sm_flood_price
+
+		annotation ONT_WorkspaceName = fabric-flood-price-iq
+
+		annotation ONT_PinnedAtUtc = 2026-12-19T01:45:45.3686442+00:00
+

@@ -1,0 +1,426 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:is(.dark *));
+
+/* Bridged tokens — kept in `@theme static` so the CSS vars are always
+   emitted, not tree-shaken when no Tailwind utility consumes them.
+   Required because <VegaVisual> and <DataGrid> read these at runtime via
+   `useCssTheme()` and project them into a JS theme object (Vega's SVG output
+   cannot resolve `var()` references). */
+/* 動きの曲線（emilkowalski/skills の基準）。入る・出るは強い ease-out */
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+/* 押せるもの: 押した手応え（scale 0.97）と、色の変化（ease）。タブと検索の候補の行には付けない（何度も押すため） */
+.press {
+  transition: transform 160ms var(--ease-out), background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+.press:not(:disabled):active {
+  transform: scale(0.97);
+}
+/* Data Agent の回答と「新しい回答」の印は、現れるときだけ短く入る */
+.agent-answer {
+  transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out);
+}
+.mark-new {
+  transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out);
+}
+@starting-style {
+  .agent-answer { opacity: 0; transform: translateY(4px); }
+  .mark-new { opacity: 0; transform: scale(0.9); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .press:not(:disabled):active { transform: none; }
+  .agent-answer { transition: opacity 200ms ease; }
+  @starting-style {
+    .agent-answer { transform: none; }
+    .mark-new { transform: none; }
+  }
+}
+
+@theme static {
+  --color-brand: #0f6cbd; /* bar/area fills, button-like brand surfaces */
+  --color-brand-foreground: #0f6cbd; /* line/point marks, branded text & emphasis */
+  --color-hover: #f5f5f5; /* row/cell hover surface in DataGrid + visuals */
+}
+
+@theme {
+  /* Color tokens — light theme
+     Usage: bg-*, text-*, border-* (e.g. bg-primary text-primary-foreground)
+     Each token has a -foreground pair for text on that surface. */
+  --color-background: #ffffff; /* page background */
+  --color-foreground: #242424; /* default text */
+
+  --color-card: #ffffff; /* card surfaces */
+  --color-card-foreground: #242424;
+
+  --color-popover: #ffffff; /* popover/dropdown surfaces */
+  --color-popover-foreground: #242424;
+
+  --color-primary: #0f6cbd; /* primary actions & buttons */
+  --color-primary-foreground: #ffffff;
+
+  --color-secondary: #fafafa; /* secondary actions */
+  --color-secondary-foreground: #242424;
+
+  --color-muted: #f0f0f0; /* subtle backgrounds */
+  --color-muted-foreground: #616161; /* subdued text */
+
+  --color-accent: #f5f5f5; /* accent highlights */
+  --color-accent-foreground: #242424;
+
+  --color-destructive: #c50f1f; /* errors & destructive actions */
+  --color-destructive-foreground: #ffffff;
+
+  --color-border: #e0e0e0; /* default border */
+  --color-input: #e0e0e0; /* input field borders */
+  --color-ring: #0f6cbd; /* focus rings */
+
+  --radius-none: 0;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+  --radius-2xl: 12px;
+  --radius-3xl: 16px;
+  --radius-4xl: 24px;
+  --radius-5xl: 32px;
+  --radius-6xl: 40px;
+  --radius-full: 9999px;
+  --radius: 6px;
+
+  /* Spacing — 4px grid; use only these tokens, no interpolation. *-nudge = base − 2px.
+     Usage: p-*, m-*, gap-* (e.g. p-400 gap-300) */
+  --spacing-none: 0;
+  --spacing-100-nudge: 2px;
+  --spacing-100: 4px;
+  --spacing-200-nudge: 6px;
+  --spacing-200: 8px;
+  --spacing-300-nudge: 10px;
+  --spacing-300: 12px;
+  --spacing-400: 16px;
+  --spacing-500: 20px;
+  --spacing-600: 24px;
+  --spacing-700: 28px;
+  --spacing-800: 32px;
+
+  /* Font Sizes — 100-based scale 
+     Usage: text-* (e.g. text-300, text-hero-900) */
+  --text-100: 10px;
+  --text-200: 12px;
+  --text-300: 14px;
+  --text-400: 16px;
+  --text-500: 20px;
+  --text-600: 24px;
+  --text-hero-700: 28px;
+  --text-hero-800: 32px;
+  --text-hero-900: 40px;
+  --text-hero-1000: 68px;
+
+  /* Line Heights — paired with font sizes
+     Usage: leading-* (e.g. leading-300) */
+  --leading-100: 14px;
+  --leading-200: 16px;
+  --leading-300: 20px;
+  --leading-400: 22px;
+  --leading-500: 28px;
+  --leading-600: 32px;
+  --leading-hero-700: 36px;
+  --leading-hero-800: 40px;
+  --leading-hero-900: 52px;
+  --leading-hero-1000: 92px;
+
+  /* Font Weights
+     Usage: font-* (e.g. font-semibold) */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Font Families
+     Usage: font-* (e.g. font-heading, font-base) */
+  --font-heading:
+    'Segoe UI', 'Segoe UI Web (West European)',
+    /* headings, titles, display text */ -apple-system, BlinkMacSystemFont,
+    Roboto, 'Helvetica Neue', sans-serif;
+  --font-base:
+    'Segoe UI', 'Segoe UI Web (West European)',
+    /* body text, labels, UI controls */ -apple-system, BlinkMacSystemFont,
+    Roboto, 'Helvetica Neue', sans-serif;
+  --font-monospace:
+    Consolas, 'Courier New', Courier, monospace; /* code, pre-formatted text */
+  --font-numeric:
+    Bahnschrift, 'Segoe UI',
+    /* KPI values, numeric displays */ 'Segoe UI Web (West European)',
+    -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', sans-serif;
+
+  /* Icon Sizes — 100-based scale
+     Usage: icon-size-* custom utility (e.g. icon-size-200) */
+  --icon-size-100: 12px;
+  --icon-size-200: 16px;
+  --icon-size-300: 20px;
+  --icon-size-400: 24px;
+  --icon-size-500: 28px;
+  --icon-size-600: 32px;
+  --icon-size-700: 48px;
+}
+
+@utility icon-size-* {
+  width: --value(--icon-size-*);
+  height: --value(--icon-size-*);
+}
+
+@layer base {
+  .dark {
+    /* Color tokens — dark theme */
+    --color-background: #292929;
+    --color-foreground: #ffffff;
+
+    --color-card: #292929;
+    --color-card-foreground: #ffffff;
+
+    --color-popover: #292929;
+    --color-popover-foreground: #ffffff;
+
+    --color-primary: #115ea3;
+    --color-primary-foreground: #ffffff;
+
+    --color-secondary: #1f1f1f;
+    --color-secondary-foreground: #ffffff;
+
+    --color-muted: #141414;
+    --color-muted-foreground: #adadad;
+
+    --color-accent: #3d3d3d;
+    --color-accent-foreground: #ffffff;
+
+    --color-destructive: #c50f1f;
+    --color-destructive-foreground: #ffffff;
+
+    --color-border: #525252;
+    --color-input: #525252;
+    --color-ring: #479ef5;
+
+    --color-brand: #115ea3;
+    --color-brand-foreground: #479ef5;
+    --color-hover: #3d3d3d;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+/* 地図で、選んだ町の名前。白い縁取りで、地図の文字より前に読める */
+.selected-town-label-wrap { overflow: visible; }
+.selected-town-label {
+  display: inline-block;
+  transform: translate(-50%, -170%);
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 700;
+  color: #111;
+  text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff, 0 0 4px #fff;
+  pointer-events: none;
+}
+
+/* 地図の右に重ねるカード（暗い色。流域全体・関係をたどる）。中の Tailwind の色の変数を、暗い面の値に置き換える */
+.map-card {
+  background: rgb(15 23 42 / 0.94);
+  color: #e2e8f0;
+  border: 1px solid #1e293b;
+  --color-foreground: #e2e8f0;
+  --color-card: #1e293b;
+  --color-card-foreground: #e2e8f0;
+  --color-muted-foreground: #94a3b8;
+  --color-border: #334155;
+  --color-hover: #334155;
+}
+
+/* 町を選んだときの右の黒い欄（specs/010）。中の Tailwind の色の変数を、黒い面の値に置き換える */
+.side-panel {
+  background: #000;
+  color: #e5e5e5;
+  border: 1px solid #262626;
+  --color-foreground: #e5e5e5;
+  --color-card: #171717;
+  --color-card-foreground: #e5e5e5;
+  --color-muted-foreground: #a3a3a3;
+  --color-border: #262626;
+  --color-hover: #262626;
+}
+/* 欄の中のカードは、欄の黒の上に枠なしで置く */
+.side-panel .map-card {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+}
+
+/* Data Agent の読み込み中の画面（specs/010 research R3）: 選んだ町の点を中心に回る 3 つの点と、広がる波 */
+.agent-loader {
+  position: relative;
+  width: 72px;
+  height: 72px;
+}
+.agent-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 9999px;
+  background: #257de0;
+  box-shadow: 0 0 0 2px #000, 0 0 0 4px #e5e5e5;
+}
+.agent-wave {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2px solid #257de0;
+  opacity: 0;
+  animation: agent-wave 2.4s var(--ease-out) infinite;
+}
+.agent-wave-2 { animation-delay: 1.2s; }
+.agent-orbit {
+  position: absolute;
+  inset: 6px;
+  animation: agent-orbit 1s linear infinite;
+}
+.agent-orbit i {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 9999px;
+  background: #f47230;
+  transform-origin: 4px 30px;
+}
+.agent-orbit i:nth-child(2) { transform: rotate(120deg); opacity: 0.75; }
+.agent-orbit i:nth-child(3) { transform: rotate(240deg); opacity: 0.5; }
+@keyframes agent-orbit {
+  to { transform: rotate(360deg); }
+}
+@keyframes agent-breathe {
+  50% { opacity: 0.45; }
+}
+@keyframes agent-wave {
+  0% { transform: scale(0.3); opacity: 0.9; }
+  100% { transform: scale(1); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .agent-orbit, .agent-wave { animation: none; }
+  /* 動きを減らす設定でも、待っていることは濃さの変化だけで伝える */
+  .agent-core { animation: agent-breathe 1.6s ease-in-out infinite; }
+  .agent-wave { opacity: 0.35; transform: scale(0.75); }
+  .agent-wave-2 { display: none; }
+}
+
+/* 地図の上の、たどる線と輪。段の遅れは要素の animation-delay（town-map.tsx）で付ける */
+@keyframes trace-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes trace-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes trace-pulse {
+  0% { opacity: 0; transform: scale(0.6); }
+  60% { opacity: 1; transform: scale(1.3); }
+  100% { opacity: 0.9; transform: scale(1); }
+}
+@keyframes trace-grow {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+.trace-glow { filter: drop-shadow(0 0 3px currentColor); }
+.trace-line.trace-animate:not(.trace-dashed) {
+  stroke-dasharray: 1;
+  animation: trace-draw 0.5s var(--ease-out) both;
+}
+.trace-line.trace-dashed.trace-animate,
+.trace-glow.trace-animate {
+  animation: trace-fade 0.3s var(--ease-out) both;
+}
+.trace-pulse.trace-animate {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: trace-pulse 0.6s var(--ease-out) both;
+}
+/* カードの中: 年ごとの棒は下から伸びる（区分の折れ線は地図の下の欄へ移し、動かさない。specs/007） */
+.trace-bar {
+  transform-origin: bottom;
+  animation: trace-grow 0.3s var(--ease-out) both;
+}
+
+/* 地図の棒（選んだ町と接する町。specs/009）。点の右に、下端を点の高さにそろえて置く。件数の棒 1 本と件数、上に価格の数字 */
+.map-bars-wrap { overflow: visible; }
+.map-bars {
+  position: absolute;
+  left: 7px;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  padding: 1px 3px 2px;
+  background: rgb(255 255 255 / 0.88);
+  border-radius: 3px;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+  cursor: pointer;
+}
+.map-bars-self { outline: 1.5px solid #111; }
+.map-bar-price {
+  font-size: 9px;
+  line-height: 1;
+  font-weight: 600;
+  color: #111;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.map-bar-price[data-few] { opacity: 0.55; }
+.map-bar-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+}
+.map-bar-num {
+  font-size: 9px;
+  line-height: 1;
+  color: #111;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.map-bar {
+  display: block;
+  width: 8px;
+  border-radius: 2px 2px 0 0;
+}
+
+/* 動きを減らす設定（App が animate=false にして trace-still を付ける）: 動かさず、遅れもなく、濃さだけ 200ms で入る */
+.trace-still {
+  animation: trace-fade 0.2s ease both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .trace-animate,
+  .trace-bar {
+    animation: trace-fade 0.2s ease both !important;
+    animation-delay: 0s !important;
+  }
+}

@@ -1,0 +1,85 @@
+/// 町 → 駅（その町の取引に出てくる駅。is_primary がその町の最寄駅）
+table rel_town_station
+	lineageTag: a0bd43af-a3cf-4c1e-9890-75bb3f68b5f3
+	sourceLineageTag: [dbo].[rel_town_station]
+
+	/// 町コード（市区町村コード5桁＋e-Stat の町の番号4桁）
+	column town_code
+		dataType: string
+		summarizeBy: none
+		lineageTag: cb37310c-30af-4a2b-8366-c6ed45e1e028
+		sourceLineageTag: town_code
+		sourceColumn: town_code
+
+		annotation SummarizationSetBy = User
+
+	/// 駅のキー（取引CSVの最寄駅の名称そのまま。例「春日井(ＪＲ)」）
+	column station_key
+		dataType: string
+		summarizeBy: none
+		lineageTag: 15e38389-b96f-4135-9c33-e9f9c1c9ac05
+		sourceLineageTag: station_key
+		sourceColumn: station_key
+
+		annotation SummarizationSetBy = User
+
+	/// その町でこの駅が最寄駅の取引件数（件）
+	column n_tx
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: 3fd4d502-8564-4e60-b5d7-9c0cdb978c6e
+		sourceLineageTag: n_tx
+		sourceColumn: n_tx
+
+		annotation SummarizationSetBy = User
+
+	/// その町の取引のうちこの駅の割合（%）
+	column share
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: none
+		lineageTag: 0c9417d4-29c0-4fc6-8f73-2195b8b47a74
+		sourceLineageTag: share
+		sourceColumn: share
+
+		annotation SummarizationSetBy = User
+
+	/// 駅までの距離（分）の中央値
+	column median_minutes
+		dataType: double
+		formatString: 0
+		summarizeBy: none
+		lineageTag: 89ac5a84-2210-4191-a220-4e1f2eb2a0d4
+		sourceLineageTag: median_minutes
+		sourceColumn: median_minutes
+
+		annotation SummarizationSetBy = User
+
+	/// その町での順位（1 が最寄駅）
+	column rank
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		lineageTag: 54f2b009-a722-4c94-b8cb-a15e53bdab01
+		sourceLineageTag: rank
+		sourceColumn: rank
+
+		annotation SummarizationSetBy = User
+
+	/// その町の最寄駅（取引がいちばん多い駅。同数なら距離の中央値が短い駅）なら true
+	column is_primary
+		dataType: boolean
+		summarizeBy: none
+		lineageTag: 7eec7371-359a-4a31-bc68-04c8acf2d7f7
+		sourceLineageTag: is_primary
+		sourceColumn: is_primary
+
+		annotation SummarizationSetBy = User
+
+	partition rel_town_station = entity
+		mode: directLake
+		source
+			entityName: rel_town_station
+			expressionSource: 'DirectLake - lh_flood_price'
+

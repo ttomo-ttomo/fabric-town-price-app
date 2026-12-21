@@ -1,0 +1,79 @@
+/// 浸水深区分ごとの住んでいる人（国勢調査2020の小地域を町にまとめたもの）。method = area は町の人口を浸水深ごとの面積の割合で按分（主）、whole は町の全員を町の代表浸水深区分に入れる（参考）
+table agg_people_band
+	lineageTag: 484dc6ab-217f-4fd6-b8ca-9ac90c02a483
+	sourceLineageTag: f6f2b59d-ede2-4c64-876b-1663257abbe9
+
+	/// 浸水深区分
+	column band
+		dataType: int64
+		lineageTag: 5c5185d5-792d-4dbe-bc4f-b21a990f4c1b
+		sourceLineageTag: 8513f93f-433a-4a7f-b1a9-d1331685f6e6
+		sourceColumn: band
+
+	/// 数え方（area 面積の割合で按分＝主／whole 町の全員を代表浸水深区分に入れる＝参考）
+	column method
+		dataType: string
+		lineageTag: 6e5fe13f-1195-418b-b22a-b7f97fadc287
+		sourceLineageTag: 5f461503-9eef-441b-91c7-afdef7352f5f
+		sourceColumn: method
+
+	/// 人口（人）
+	column population
+		dataType: double
+		lineageTag: 2c167d43-be32-4e69-a0ed-e16905a4f2ee
+		sourceLineageTag: d71a441a-a8d8-431a-a408-d02b79b521a4
+		sourceColumn: population
+
+	/// 世帯数
+	column households
+		dataType: double
+		lineageTag: 82d33818-91e0-4f37-b501-c2c8a213d7af
+		sourceLineageTag: af3663b7-ae76-4de1-b715-80f8c6eb050f
+		sourceColumn: households
+
+	/// 65歳以上の人口（人）。年齢が伏せられた町を除く
+	column age65
+		dataType: double
+		lineageTag: 95c48db5-c1ef-4e1f-993e-267d4d42d3da
+		sourceLineageTag: 78ee8253-0c78-4c86-be18-fe97ad9fb427
+		sourceColumn: age65
+
+	/// 65歳以上の割合（0〜1）。年齢が伏せられた町を除く
+	column share65
+		dataType: double
+		lineageTag: 97b68fda-1137-4398-8f65-97be3d7a71f6
+		sourceLineageTag: bffa3ff7-103b-46ba-83be-6b274dac95ea
+		sourceColumn: share65
+
+	/// 町の数
+	column n_towns
+		dataType: int64
+		lineageTag: 5756e2f4-d48d-4de7-8f28-c34fef372f21
+		sourceLineageTag: d6f11f1b-a407-4937-a247-8cab31fac76c
+		sourceColumn: n_towns
+
+	/// 年齢の数字が伏せられた町の数
+	column n_age_hidden_towns
+		dataType: int64
+		lineageTag: 3b998980-17e0-4428-bcb9-4c5bb2173ae9
+		sourceLineageTag: f0f9599f-0174-4271-9dca-d0259248ecf9
+		sourceColumn: n_age_hidden_towns
+
+	partition agg_people_band-partition = entity
+		mode: directQuery
+		source
+			entityName: agg_people_band
+			expressionSource: 'DirectQuery to AS - 00000000-0000-0000-0000-000000000001/00000000-0000-0000-0000-000000000003'
+
+		annotation ONT_WorkspaceId = 00000000-0000-0000-0000-000000000001
+
+		annotation ONT_ItemId = 00000000-0000-0000-0000-000000000003
+
+		annotation ONT_ItemKind = Dataset
+
+		annotation ONT_ItemName = sm_flood_price
+
+		annotation ONT_WorkspaceName = fabric-flood-price-iq
+
+		annotation ONT_PinnedAtUtc = 2026-12-19T01:45:45.3686442+00:00
+

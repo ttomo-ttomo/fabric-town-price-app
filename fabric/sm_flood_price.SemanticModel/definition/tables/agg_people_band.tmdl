@@ -1,0 +1,98 @@
+/// 浸水深区分ごとの住んでいる人（国勢調査2020の小地域を町にまとめたもの）。method = area は町の人口を浸水深ごとの面積の割合で按分（主）、whole は町の全員を町の代表浸水深区分に入れる（参考）
+table agg_people_band
+	lineageTag: f6f2b59d-ede2-4c64-876b-1663257abbe9
+	sourceLineageTag: [dbo].[agg_people_band]
+
+	/// 浸水深区分
+	column band
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		lineageTag: 8513f93f-433a-4a7f-b1a9-d1331685f6e6
+		sourceLineageTag: band
+		sourceColumn: band
+
+		annotation SummarizationSetBy = User
+
+	/// 数え方（area 面積の割合で按分＝主／whole 町の全員を代表浸水深区分に入れる＝参考）
+	column method
+		dataType: string
+		summarizeBy: none
+		lineageTag: 5f461503-9eef-441b-91c7-afdef7352f5f
+		sourceLineageTag: method
+		sourceColumn: method
+
+		annotation SummarizationSetBy = User
+
+	/// 人口（人）
+	column population
+		dataType: double
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: d71a441a-a8d8-431a-a408-d02b79b521a4
+		sourceLineageTag: population
+		sourceColumn: population
+
+		annotation SummarizationSetBy = User
+
+	/// 世帯数
+	column households
+		dataType: double
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: af3663b7-ae76-4de1-b715-80f8c6eb050f
+		sourceLineageTag: households
+		sourceColumn: households
+
+		annotation SummarizationSetBy = User
+
+	/// 65歳以上の人口（人）。年齢が伏せられた町を除く
+	column age65
+		dataType: double
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: 78ee8253-0c78-4c86-be18-fe97ad9fb427
+		sourceLineageTag: age65
+		sourceColumn: age65
+
+		annotation SummarizationSetBy = User
+
+	/// 65歳以上の割合（0〜1）。年齢が伏せられた町を除く
+	column share65
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: none
+		lineageTag: bffa3ff7-103b-46ba-83be-6b274dac95ea
+		sourceLineageTag: share65
+		sourceColumn: share65
+
+		annotation SummarizationSetBy = User
+
+	/// 町の数
+	column n_towns
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: d6f11f1b-a407-4937-a247-8cab31fac76c
+		sourceLineageTag: n_towns
+		sourceColumn: n_towns
+
+		annotation SummarizationSetBy = User
+
+	/// 年齢の数字が伏せられた町の数
+	column n_age_hidden_towns
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: f0f9599f-0174-4271-9dca-d0259248ecf9
+		sourceLineageTag: n_age_hidden_towns
+		sourceColumn: n_age_hidden_towns
+
+		annotation SummarizationSetBy = User
+
+	partition agg_people_band = entity
+		mode: directLake
+		source
+			entityName: agg_people_band
+			expressionSource: 'DirectLake - lh_flood_price'
+

@@ -1,0 +1,65 @@
+relationship fact_tx_to_dim_town
+	fromColumn: fact_tx.town_code
+	toColumn: dim_town.town_code
+
+	annotation ONT_SourceRelationship = 7fabb921-8960-5263-8dea-3f543044e8e8
+
+relationship fact_tx_to_dim_station
+	fromColumn: fact_tx.station_name
+	toColumn: dim_station.station_key
+
+	annotation ONT_SourceRelationship = 150e4386-837b-5ae4-a297-ee22a16a2b35
+
+relationship exposure_to_dim_town
+	fromColumn: exposure.town_code
+	toColumn: dim_town.town_code
+
+	annotation ONT_SourceRelationship = 61340100-24ae-5771-96c3-65d12629f302
+
+relationship exposure_to_dim_river
+	fromColumn: exposure.river_code
+	toColumn: dim_river.river_code
+
+	annotation ONT_SourceRelationship = b950fe84-b223-528a-9c93-41b3035bc9c1
+
+relationship exposure_to_dim_depth_band
+	fromColumn: exposure.depth_band
+	toColumn: dim_depth_band.depth_band_key
+
+	annotation ONT_SourceRelationship = d4002c1c-859f-5df6-aad0-47dcf38b268f
+
+relationship rel_town_station_to_dim_town
+	fromColumn: rel_town_station.town_code
+	toColumn: dim_town.town_code
+
+relationship rel_town_station_to_dim_station
+	fromColumn: rel_town_station.station_key
+	toColumn: dim_station.station_key
+
+relationship rel_town_adjacent_to_dim_town
+	fromColumn: rel_town_adjacent.town_code
+	toColumn: dim_town.town_code
+
+relationship rel_town_adjacent_to_adjacent_town
+	fromColumn: rel_town_adjacent.adjacent_town_code
+	toColumn: dim_town.town_code
+
+relationship dim_town_to_dim_depth_band
+	fromColumn: dim_town.depth_band
+	toColumn: dim_depth_band.depth_band_key
+
+relationship agg_town_year_to_dim_town
+	fromColumn: agg_town_year.town_code
+	toColumn: dim_town.town_code
+
+relationship agg_res_band_to_dim_depth_band
+	fromColumn: agg_res_band.band
+	toColumn: dim_depth_band.depth_band_key
+
+relationship agg_res_year_to_dim_depth_band
+	fromColumn: agg_res_year.band
+	toColumn: dim_depth_band.depth_band_key
+
+relationship agg_people_band_to_dim_depth_band
+	fromColumn: agg_people_band.band
+	toColumn: dim_depth_band.depth_band_key

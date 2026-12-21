@@ -1,0 +1,44 @@
+/// 町 → 町（境界が線で接している組。両方向）。参考の比較（2つ隣）に使う
+table rel_town_adjacent
+	lineageTag: 7a400683-055d-44ff-a5d1-d8cf4d20b3be
+	sourceLineageTag: 8465c2af-a40c-481a-8b71-e4479cf96af7
+
+	/// 町コード（市区町村コード5桁＋e-Stat の町の番号4桁）
+	column town_code
+		dataType: string
+		lineageTag: b85dc0f7-50d6-4fcb-9c1d-1190d0c8b836
+		sourceLineageTag: 0e8f6d2f-24f9-46e0-ad79-401b382d1cd6
+		sourceColumn: town_code
+
+	/// 接している町の町コード
+	column adjacent_town_code
+		dataType: string
+		lineageTag: 1e969af7-dc37-4572-9e5b-88ef61505384
+		sourceLineageTag: d1e64236-0f94-4998-8c77-1f95054f4a27
+		sourceColumn: adjacent_town_code
+
+	/// 接している境界の長さ（m）
+	column shared_border_m
+		dataType: double
+		lineageTag: 0dc1b16f-9187-43be-9179-81dcee7d82c6
+		sourceLineageTag: 1b78d2e9-c692-4cb8-b03d-a388eb54f480
+		sourceColumn: shared_border_m
+
+	partition rel_town_adjacent-partition = entity
+		mode: directQuery
+		source
+			entityName: rel_town_adjacent
+			expressionSource: 'DirectQuery to AS - 00000000-0000-0000-0000-000000000001/00000000-0000-0000-0000-000000000003'
+
+		annotation ONT_WorkspaceId = 00000000-0000-0000-0000-000000000001
+
+		annotation ONT_ItemId = 00000000-0000-0000-0000-000000000003
+
+		annotation ONT_ItemKind = Dataset
+
+		annotation ONT_ItemName = sm_flood_price
+
+		annotation ONT_WorkspaceName = fabric-flood-price-iq
+
+		annotation ONT_PinnedAtUtc = 2026-12-19T01:45:45.3686442+00:00
+

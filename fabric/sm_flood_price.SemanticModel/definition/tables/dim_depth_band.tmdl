@@ -1,0 +1,65 @@
+/// 浸水深区分（0 区域外／1 0.5m未満 床下相当／2 0.5〜3m 1階床上相当／3 3m以上 2階床上相当）。先行研究の区切りに合わせた
+table dim_depth_band
+	lineageTag: 3a521a77-4558-4cb3-b771-03e9f75c0168
+	sourceLineageTag: [dbo].[dim_depth_band]
+
+	/// 浸水深区分のキー（0〜3）
+	column depth_band_key
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		lineageTag: 4eb3bbd0-e775-4ba4-82cf-860d1418b7dc
+		sourceLineageTag: depth_band_key
+		sourceColumn: depth_band_key
+
+		annotation SummarizationSetBy = User
+
+	/// 浸水深区分の名前
+	column depth_band_label
+		dataType: string
+		summarizeBy: none
+		sortByColumn: depth_band_key
+		lineageTag: 4bfb98ff-abe4-4825-8fa9-1f691c84c74f
+		sourceLineageTag: depth_band_label
+		sourceColumn: depth_band_label
+
+		annotation SummarizationSetBy = User
+
+	/// 目安（床下相当など）
+	column depth_band_note
+		dataType: string
+		summarizeBy: none
+		lineageTag: 402e09d2-2477-461e-8304-a347f26165a3
+		sourceLineageTag: depth_band_note
+		sourceColumn: depth_band_note
+
+		annotation SummarizationSetBy = User
+
+	/// 浸水深の下限（m）
+	column lower_m
+		dataType: double
+		formatString: 0.0
+		summarizeBy: none
+		lineageTag: 0277bd4a-97d6-4ed9-952a-425bbf689645
+		sourceLineageTag: lower_m
+		sourceColumn: lower_m
+
+		annotation SummarizationSetBy = User
+
+	/// 浸水深の上限（m）。3m以上は空
+	column upper_m
+		dataType: double
+		formatString: 0.0
+		summarizeBy: none
+		lineageTag: f18f859e-5b8d-4bce-b756-1257f3eeb94d
+		sourceLineageTag: upper_m
+		sourceColumn: upper_m
+
+		annotation SummarizationSetBy = User
+
+	partition dim_depth_band = entity
+		mode: directLake
+		source
+			entityName: dim_depth_band
+			expressionSource: 'DirectLake - lh_flood_price'
+

@@ -1,0 +1,372 @@
+/// 取引（不動産取引価格情報・土地、土地と建物、2016年第1四半期〜2026年第2四半期）。除外する取引も消さずに exclude_reason を入れている。
+/// 取引CSVの列名との対応: 地区名=district_name／最寄駅：名称=station_name／最寄駅：距離（分）=station_minutes／取引価格（総額）=price_total／取引価格（㎡単価）=price_per_m2／面積（㎡）=area_m2／土地の形状=land_shape／間口=frontage_m／今後の利用目的=future_use／前面道路：方位=road_direction／前面道路：種類=road_type／前面道路：幅員（ｍ）=road_width_m／都市計画=city_planning／建ぺい率（％）=coverage_ratio／容積率（％）=floor_area_ratio／取引時期=trade_year・trade_quarter／取引の事情等=remarks／地域=region／市区町村コード=city_code／市区町村名=city_name
+table fact_tx
+	lineageTag: a40e77dd-443b-48a9-b102-2c9e45cf8243
+	sourceLineageTag: [dbo].[fact_tx]
+
+	/// 取引のキー
+	column tx_id
+		dataType: string
+		summarizeBy: none
+		lineageTag: 5625bcd9-3426-407b-a8d1-e34cd36c395c
+		sourceLineageTag: tx_id
+		sourceColumn: tx_id
+
+		annotation SummarizationSetBy = User
+
+	/// 町コード（市区町村コード5桁＋e-Stat の町の番号4桁）
+	column town_code
+		dataType: string
+		summarizeBy: none
+		lineageTag: 62b9c262-96bd-4760-b838-79ae8fa5a676
+		sourceLineageTag: town_code
+		sourceColumn: town_code
+
+		annotation SummarizationSetBy = User
+
+	/// 町への結びつけ方（exact そのまま／key 表記の揺れ／prefix e-Stat 側が大きい単位／old 住居表示前の町名／none 結びつかない）
+	column match_method
+		dataType: string
+		summarizeBy: none
+		lineageTag: a1d111f7-b3e3-4b80-9bfc-13072b84eb02
+		sourceLineageTag: match_method
+		sourceColumn: match_method
+
+		annotation SummarizationSetBy = User
+
+	/// 市区町村コード（5桁）
+	column city_code
+		dataType: string
+		summarizeBy: none
+		lineageTag: eb92fa6a-437c-49c7-8d9e-d2102ebd6dee
+		sourceLineageTag: city_code
+		sourceColumn: city_code
+
+		annotation SummarizationSetBy = User
+
+	/// 市区町村名
+	column city_name
+		dataType: string
+		summarizeBy: none
+		lineageTag: bdc05e33-cc60-4b99-808b-a31b79b4af08
+		sourceLineageTag: city_name
+		sourceColumn: city_name
+
+		annotation SummarizationSetBy = User
+
+	/// 地区名（取引CSV）
+	column district_name
+		dataType: string
+		summarizeBy: none
+		lineageTag: 78cc1da9-3fb9-4f79-83d3-30cafb84e5db
+		sourceLineageTag: district_name
+		sourceColumn: district_name
+
+		annotation SummarizationSetBy = User
+
+	/// 取引年
+	column trade_year
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		lineageTag: 39ff69cb-c1ce-4075-89e3-cb47baa981ee
+		sourceLineageTag: trade_year
+		sourceColumn: trade_year
+
+		annotation SummarizationSetBy = User
+
+	/// 取引の四半期（1〜4）
+	column trade_quarter
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		lineageTag: b670ef4f-cc45-45ad-8461-f0e36ced865a
+		sourceLineageTag: trade_quarter
+		sourceColumn: trade_quarter
+
+		annotation SummarizationSetBy = User
+
+	/// 取引価格の総額（円）
+	column price_total
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: 118b62df-36db-45da-b2a3-e3db17d0e9d6
+		sourceLineageTag: price_total
+		sourceColumn: price_total
+
+		annotation SummarizationSetBy = User
+
+	/// 取引価格の㎡単価（円/㎡）
+	column price_per_m2
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: 372c8a2b-5d1c-4eb8-9f93-3a3a60fc2af1
+		sourceLineageTag: price_per_m2
+		sourceColumn: price_per_m2
+
+		annotation SummarizationSetBy = User
+
+	/// 面積（㎡）。2,000㎡以上は 2000 で頭打ち（取引CSVの表記）
+	column area_m2
+		dataType: double
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: f60963e4-96b0-40d9-af47-1d0cf9f69e63
+		sourceLineageTag: area_m2
+		sourceColumn: area_m2
+
+		annotation SummarizationSetBy = User
+
+	/// 面積が「2,000㎡以上」の表記なら true
+	column area_capped
+		dataType: boolean
+		summarizeBy: none
+		lineageTag: 0c53185d-5eb7-4ae9-a8bd-d35dc7515e3f
+		sourceLineageTag: area_capped
+		sourceColumn: area_capped
+
+		annotation SummarizationSetBy = User
+
+	/// 地域（宅地・林地など）
+	column region
+		dataType: string
+		summarizeBy: none
+		lineageTag: df8706b1-2a65-4c55-95b9-963b89b6495c
+		sourceLineageTag: region
+		sourceColumn: region
+
+		annotation SummarizationSetBy = User
+
+	/// 都市計画（用途地域。取引CSVの表記）
+	column city_planning
+		dataType: string
+		summarizeBy: none
+		lineageTag: 19f19161-c39a-4171-939f-8632e2e13603
+		sourceLineageTag: city_planning
+		sourceColumn: city_planning
+
+		annotation SummarizationSetBy = User
+
+	/// 建ぺい率（%の数値）
+	column coverage_ratio
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		lineageTag: f17a9a27-a627-4866-9ecd-aea831645e1c
+		sourceLineageTag: coverage_ratio
+		sourceColumn: coverage_ratio
+
+		annotation SummarizationSetBy = User
+
+	/// 容積率（%の数値）
+	column floor_area_ratio
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		lineageTag: c5e38397-0198-40a9-a769-2f7738d650eb
+		sourceLineageTag: floor_area_ratio
+		sourceColumn: floor_area_ratio
+
+		annotation SummarizationSetBy = User
+
+	/// 土地の形状
+	column land_shape
+		dataType: string
+		summarizeBy: none
+		lineageTag: a3450795-9ce7-472e-91e4-416e9ab64eab
+		sourceLineageTag: land_shape
+		sourceColumn: land_shape
+
+		annotation SummarizationSetBy = User
+
+	/// 間口（m）
+	column frontage_m
+		dataType: double
+		formatString: #,0.0
+		summarizeBy: none
+		lineageTag: dcb7ed53-b30d-4714-8ccd-46acc7b08f80
+		sourceLineageTag: frontage_m
+		sourceColumn: frontage_m
+
+		annotation SummarizationSetBy = User
+
+	/// 前面道路の方位
+	column road_direction
+		dataType: string
+		summarizeBy: none
+		lineageTag: 7df0a3ff-aa01-4799-a9e0-0a9c55b003b2
+		sourceLineageTag: road_direction
+		sourceColumn: road_direction
+
+		annotation SummarizationSetBy = User
+
+	/// 前面道路の種類
+	column road_type
+		dataType: string
+		summarizeBy: none
+		lineageTag: 876a7ecf-338d-41ad-8bbf-a6c5d0c2ae98
+		sourceLineageTag: road_type
+		sourceColumn: road_type
+
+		annotation SummarizationSetBy = User
+
+	/// 前面道路の幅員（m）
+	column road_width_m
+		dataType: double
+		formatString: #,0.0
+		summarizeBy: none
+		lineageTag: 02009da0-0989-4db8-bcf4-ee66fc106bae
+		sourceLineageTag: road_width_m
+		sourceColumn: road_width_m
+
+		annotation SummarizationSetBy = User
+
+	/// 最寄駅の名称（取引CSVの表記）
+	column station_name
+		dataType: string
+		summarizeBy: none
+		lineageTag: 988f6a70-9369-4db8-a1f3-67444723b5a7
+		sourceLineageTag: station_name
+		sourceColumn: station_name
+
+		annotation SummarizationSetBy = User
+
+	/// 最寄駅までの距離（分）。「30分～60分」のような範囲の表記は空
+	column station_minutes
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		lineageTag: 31a876c6-2b8f-41fa-9de3-c83727158cfa
+		sourceLineageTag: station_minutes
+		sourceColumn: station_minutes
+
+		annotation SummarizationSetBy = User
+
+	/// 今後の利用目的（土地の取引。「住宅」なら住宅用として数える）
+	column future_use
+		dataType: string
+		summarizeBy: none
+		lineageTag: c88d0b17-e106-4985-8d47-0362849ea95d
+		sourceLineageTag: future_use
+		sourceColumn: future_use
+
+		annotation SummarizationSetBy = User
+
+	/// 取引の事情等（調停・競売等と関係者間取引は、市場の取引でないので除外）
+	column remarks
+		dataType: string
+		summarizeBy: none
+		lineageTag: 033aec48-f020-4f22-bca1-90502084e80f
+		sourceLineageTag: remarks
+		sourceColumn: remarks
+
+		annotation SummarizationSetBy = User
+
+	/// 取引CSVをダウンロードした日
+	column data_as_of
+		dataType: string
+		summarizeBy: none
+		lineageTag: 9ceca133-bd0c-4581-bc93-3292a14f1297
+		sourceLineageTag: data_as_of
+		sourceColumn: data_as_of
+
+		annotation SummarizationSetBy = User
+
+	/// 区域区分（市街化区域／市街化調整区域）。比較の層に使う
+	column zoning_class
+		dataType: string
+		summarizeBy: none
+		lineageTag: 81163700-bec4-4568-a655-f3f320c700ed
+		sourceLineageTag: zoning_class
+		sourceColumn: zoning_class
+
+		annotation SummarizationSetBy = User
+
+	/// 面積帯（250㎡未満／250〜499㎡／500㎡以上）。比較の層に使う
+	column area_band
+		dataType: string
+		summarizeBy: none
+		lineageTag: b9feb338-7fc1-42ed-abfa-7c9877c2ddb4
+		sourceLineageTag: area_band
+		sourceColumn: area_band
+
+		annotation SummarizationSetBy = User
+
+	/// 駅距離帯（表示用。層には使わない）
+	column station_band
+		dataType: string
+		summarizeBy: none
+		lineageTag: 5b00364d-60d8-40aa-a411-e21b487577f8
+		sourceLineageTag: station_band
+		sourceColumn: station_band
+
+		annotation SummarizationSetBy = User
+
+	/// 容積率の区分（300%以上／300%未満。表示用）
+	column far_band
+		dataType: string
+		summarizeBy: none
+		lineageTag: 045fde32-e6d0-42e1-99f0-5f5e47514936
+		sourceLineageTag: far_band
+		sourceColumn: far_band
+
+		annotation SummarizationSetBy = User
+
+	/// 未確定の四半期（件数が直前4四半期の平均の半分未満。今回は2026年第2四半期）なら true。集計から外す
+	column is_provisional_quarter
+		dataType: boolean
+		summarizeBy: none
+		lineageTag: b577674f-4fda-43db-9827-af7d8081fa9e
+		sourceLineageTag: is_provisional_quarter
+		sourceColumn: is_provisional_quarter
+
+		annotation SummarizationSetBy = User
+
+	/// 集計から外す理由（auction 調停・競売等／related 関係者間取引／provisional 未確定の四半期）。空なら集計に使う
+	column exclude_reason
+		dataType: string
+		summarizeBy: none
+		lineageTag: 15e45994-caef-4c55-8706-710064c61dd8
+		sourceLineageTag: exclude_reason
+		sourceColumn: exclude_reason
+
+		annotation SummarizationSetBy = User
+
+	/// 取引の種類（土地／土地と建物）
+	column kind
+		dataType: string
+		summarizeBy: none
+		lineageTag: de5a7926-467d-4be8-b585-565df5f3e19c
+		sourceLineageTag: kind
+		sourceColumn: kind
+
+		annotation SummarizationSetBy = User
+
+	/// 建物の用途（土地と建物の取引。取引CSVの表記）
+	column use
+		dataType: string
+		summarizeBy: none
+		lineageTag: 00f3fe95-57f2-4397-947d-522d5642d21e
+		sourceLineageTag: use
+		sourceColumn: use
+
+		annotation SummarizationSetBy = User
+
+	/// 住宅用なら true（土地は今後の利用目的、土地と建物は建物の用途が「住宅」と完全に一致）
+	column is_residential
+		dataType: boolean
+		summarizeBy: none
+		lineageTag: 1e4cb255-3357-4878-b042-a8187755a917
+		sourceLineageTag: is_residential
+		sourceColumn: is_residential
+
+		annotation SummarizationSetBy = User
+
+	partition fact_tx = entity
+		mode: directLake
+		source
+			entityName: fact_tx
+			expressionSource: 'DirectLake - lh_flood_price'
+

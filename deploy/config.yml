@@ -1,0 +1,25 @@
+# fab deploy 用の設定（中身は fabric-cicd の config.yml 形式）
+#   fab deploy --config deploy/config.yml --target_env prod
+#
+# - パスはこのファイルからの相対パス
+# - 反映先はワークスペース fabric-flood-price-iq（1 つだけ。Git 連携は使わない）
+# - ワークスペースは名前で指定（ID をリポジトリに入れないため）
+# - アイテムの種類は PR ごとに増やす（Ontology / Map / SQLDatabase など）
+core:
+  workspace:
+    prod: fabric-flood-price-iq
+  repository_directory: ../fabric
+  item_types_in_scope:
+    - Lakehouse
+    - Notebook
+    - SemanticModel
+
+publish:
+  skip:
+    prod: false
+
+# リポジトリにないアイテムをワークスペースから消す処理は止めておく。
+# UI で作ってまだ fab export していないもの（Ontology の作りかけなど）を消さないため。
+unpublish:
+  skip:
+    prod: true

@@ -1,0 +1,302 @@
+/// 町（取引CSVの地区名の単位。e-Stat の小地域をこの単位にまとめた）。浸水割合と代表浸水深区分、住宅用の取引件数、国勢調査2020の人口を持つ。キーは town_code
+table dim_town
+	lineageTag: 0f45fa3d-88b1-4646-b8c6-e9797d3df2b7
+	sourceLineageTag: [dbo].[dim_town]
+
+	/// 町コード（市区町村コード5桁＋e-Stat の町の番号4桁）
+	column town_code
+		dataType: string
+		summarizeBy: none
+		lineageTag: 0f9419e8-2b9b-4a53-9b78-77cebd04a714
+		sourceLineageTag: town_code
+		sourceColumn: town_code
+
+		annotation SummarizationSetBy = User
+
+	/// 市区町村コード（5桁）
+	column city_code
+		dataType: string
+		summarizeBy: none
+		lineageTag: 5c02921f-78bf-4e4d-9bf7-cf04c878c6d5
+		sourceLineageTag: city_code
+		sourceColumn: city_code
+
+		annotation SummarizationSetBy = User
+
+	/// 市区町村名
+	column city_name
+		dataType: string
+		summarizeBy: none
+		lineageTag: 14baafdf-485e-42da-8327-39d9fd37d91d
+		sourceLineageTag: city_name
+		sourceColumn: city_name
+
+		annotation SummarizationSetBy = User
+
+	/// 町名（取引CSVの地区名の表記）
+	column town_name
+		dataType: string
+		summarizeBy: none
+		lineageTag: 5fb54034-b07d-442b-ae10-76240da78642
+		sourceLineageTag: town_name
+		sourceColumn: town_name
+
+		annotation SummarizationSetBy = User
+
+	/// 名寄せのキー（表記の揺れをそろえた町名）
+	column town_key
+		dataType: string
+		summarizeBy: none
+		lineageTag: 2868bec8-2b92-46e2-a6de-360f2a81b6ab
+		sourceLineageTag: town_key
+		sourceColumn: town_key
+
+		annotation SummarizationSetBy = User
+
+	/// まとめた e-Stat の小地域の数
+	column n_small_areas
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: f82dba17-70d5-4f3f-be14-d8903ce55105
+		sourceLineageTag: n_small_areas
+		sourceColumn: n_small_areas
+
+		annotation SummarizationSetBy = User
+
+	/// まとめた e-Stat の小地域のコード
+	column key_codes
+		dataType: string
+		summarizeBy: none
+		lineageTag: 7c8e34c8-bc5a-4190-852c-2701e8fa932f
+		sourceLineageTag: key_codes
+		sourceColumn: key_codes
+
+		annotation SummarizationSetBy = User
+
+	/// 面積（㎡）
+	column area_m2
+		dataType: double
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: 736381d1-307f-47eb-8434-ce7f83ad63f1
+		sourceLineageTag: area_m2
+		sourceColumn: area_m2
+
+		annotation SummarizationSetBy = User
+
+	/// 町の中心の緯度（町の外に出る形は町の中の点）
+	column center_lat
+		dataType: double
+		formatString: 0.000000
+		summarizeBy: none
+		dataCategory: Latitude
+		lineageTag: 3c4e17e9-0fd9-4419-a666-6c1d2fe4af35
+		sourceLineageTag: center_lat
+		sourceColumn: center_lat
+
+		annotation SummarizationSetBy = User
+
+	/// 町の中心の経度（町の外に出る形は町の中の点）
+	column center_lon
+		dataType: double
+		formatString: 0.000000
+		summarizeBy: none
+		dataCategory: Longitude
+		lineageTag: 40cedb6b-1158-4644-9b3f-ed4c625ea9c0
+		sourceLineageTag: center_lon
+		sourceColumn: center_lon
+
+		annotation SummarizationSetBy = User
+
+	/// 取引件数（件、除外する取引を含む）
+	column n_tx
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: 319aca8b-3e12-4f97-9737-491f22abfad3
+		sourceLineageTag: n_tx
+		sourceColumn: n_tx
+
+		annotation SummarizationSetBy = User
+
+	/// 取引件数（件、除外する取引を除く。調停・競売等・関係者間取引・未確定の四半期を除く）
+	column n_tx_valid
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: 9ce5bda9-000e-4545-ba3f-08ac3b8f1b45
+		sourceLineageTag: n_tx_valid
+		sourceColumn: n_tx_valid
+
+		annotation SummarizationSetBy = User
+
+	/// 浸水想定区域にかかる面積（㎡）
+	column flood_area_m2
+		dataType: double
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: 543d6b2b-aed5-47ef-9309-e88370621b0a
+		sourceLineageTag: flood_area_m2
+		sourceColumn: flood_area_m2
+
+		annotation SummarizationSetBy = User
+
+	/// 浸水割合（%）。町の面積のうち浸水想定区域にかかる割合
+	column flood_ratio
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: none
+		lineageTag: 8daa35f1-379c-407a-8fe5-23f2f6102cbe
+		sourceLineageTag: flood_ratio
+		sourceColumn: flood_ratio
+
+		annotation SummarizationSetBy = User
+
+	/// 代表浸水深区分。町のうち浸水想定区域にかかる部分で、面積がいちばん広い区分（区域外は 0）
+	column depth_band
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		lineageTag: 4831c56f-ef4d-402c-b659-46358ada9d4b
+		sourceLineageTag: depth_band
+		sourceColumn: depth_band
+
+		annotation SummarizationSetBy = User
+
+	/// 浸水深 0.5m未満の区域が町にかかる割合（%）
+	column ratio_band1
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: none
+		lineageTag: 34aefa93-95dc-4dce-8aee-8219af00047a
+		sourceLineageTag: ratio_band1
+		sourceColumn: ratio_band1
+
+		annotation SummarizationSetBy = User
+
+	/// 浸水深 0.5〜3m の区域が町にかかる割合（%）
+	column ratio_band2
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: none
+		lineageTag: e1ef0694-afe6-405d-bcf4-16e9a52fc7bc
+		sourceLineageTag: ratio_band2
+		sourceColumn: ratio_band2
+
+		annotation SummarizationSetBy = User
+
+	/// 浸水深 3m以上の区域が町にかかる割合（%）
+	column ratio_band3
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: none
+		lineageTag: f5dea80f-86d7-4653-ad20-21336d5a9f14
+		sourceLineageTag: ratio_band3
+		sourceColumn: ratio_band3
+
+		annotation SummarizationSetBy = User
+
+	/// 区域にかかる（浸水割合10%以上）／わずか（0%より大きく10%未満。集計では区域外に入れる）／区域外（0%）
+	column exposure_class
+		dataType: string
+		summarizeBy: none
+		lineageTag: e4730669-4817-4e31-8c72-45e8790b4dbc
+		sourceLineageTag: exposure_class
+		sourceColumn: exposure_class
+
+		annotation SummarizationSetBy = User
+
+	/// 形（WKT、緯度経度 EPSG:6668）。地図用で表には出さない
+	column geometry_wkt
+		dataType: string
+		summarizeBy: none
+		isHidden
+		lineageTag: 059b6dc4-dbf5-4b41-8f28-6f1c4f36324a
+		sourceLineageTag: geometry_wkt
+		sourceColumn: geometry_wkt
+
+		annotation SummarizationSetBy = User
+
+	/// 取引件数（件、除外する取引を除く。住宅用の割合の分母）
+	column n_all_tx
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: 37ece3d0-54f3-4e13-9799-c3a693ac7b50
+		sourceLineageTag: n_all_tx
+		sourceColumn: n_all_tx
+
+		annotation SummarizationSetBy = User
+
+	/// 住宅用の取引件数（件、土地。今後の利用目的＝住宅）
+	column n_res_land
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: ee4425a0-8455-4743-9e41-ef3a31366645
+		sourceLineageTag: n_res_land
+		sourceColumn: n_res_land
+
+		annotation SummarizationSetBy = User
+
+	/// 住宅用の取引件数（件、土地と建物。建物の用途＝住宅）
+	column n_res_house
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: f045de36-9816-41a0-9ab1-0b0d6c57e873
+		sourceLineageTag: n_res_house
+		sourceColumn: n_res_house
+
+		annotation SummarizationSetBy = User
+
+	/// 人口（人、国勢調査2020）
+	column population
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: 400dc01f-d230-45ae-a186-c751398d5805
+		sourceLineageTag: population
+		sourceColumn: population
+
+		annotation SummarizationSetBy = User
+
+	/// 世帯数（国勢調査2020）
+	column households
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: ca0c98e7-34e5-4861-926b-3f6f51cf9833
+		sourceLineageTag: households
+		sourceColumn: households
+
+		annotation SummarizationSetBy = User
+
+	/// 国勢調査で年齢の数字が伏せられた小地域を含むなら true
+	column age_hidden
+		dataType: boolean
+		summarizeBy: none
+		lineageTag: 8969b658-5885-4efa-a177-573cebc384eb
+		sourceLineageTag: age_hidden
+		sourceColumn: age_hidden
+
+		annotation SummarizationSetBy = User
+
+	/// 65歳以上の人口（人、国勢調査2020）。年齢が伏せられた小地域を含む町は空
+	column age65
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: b2efb3a3-b8e9-4a65-a63b-859efef6942e
+		sourceLineageTag: age65
+		sourceColumn: age65
+
+		annotation SummarizationSetBy = User
+
+	partition dim_town = entity
+		mode: directLake
+		source
+			entityName: dim_town
+			expressionSource: 'DirectLake - lh_flood_price'
+

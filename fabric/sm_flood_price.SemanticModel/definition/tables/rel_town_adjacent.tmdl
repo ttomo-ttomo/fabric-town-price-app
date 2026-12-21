@@ -1,0 +1,42 @@
+/// 町 → 町（境界が線で接している組。両方向）。参考の比較（2つ隣）に使う
+table rel_town_adjacent
+	lineageTag: 8465c2af-a40c-481a-8b71-e4479cf96af7
+	sourceLineageTag: [dbo].[rel_town_adjacent]
+
+	/// 町コード（市区町村コード5桁＋e-Stat の町の番号4桁）
+	column town_code
+		dataType: string
+		summarizeBy: none
+		lineageTag: 0e8f6d2f-24f9-46e0-ad79-401b382d1cd6
+		sourceLineageTag: town_code
+		sourceColumn: town_code
+
+		annotation SummarizationSetBy = User
+
+	/// 接している町の町コード
+	column adjacent_town_code
+		dataType: string
+		summarizeBy: none
+		lineageTag: d1e64236-0f94-4998-8c77-1f95054f4a27
+		sourceLineageTag: adjacent_town_code
+		sourceColumn: adjacent_town_code
+
+		annotation SummarizationSetBy = User
+
+	/// 接している境界の長さ（m）
+	column shared_border_m
+		dataType: double
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: 1b78d2e9-c692-4cb8-b03d-a388eb54f480
+		sourceLineageTag: shared_border_m
+		sourceColumn: shared_border_m
+
+		annotation SummarizationSetBy = User
+
+	partition rel_town_adjacent = entity
+		mode: directLake
+		source
+			entityName: rel_town_adjacent
+			expressionSource: 'DirectLake - lh_flood_price'
+
